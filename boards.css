@@ -1,0 +1,62 @@
+.board-content { padding-inline: clamp(14px, 2.5vw, 36px); }
+.experiment { border: 1px solid var(--line); border-radius: 15px; overflow: hidden; background: #fff; }
+.board-toolbar, .discussion { padding: 14px 16px; }
+.board-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.board-toolbar > div { display: flex; gap: 6px; }
+.experiment button, .experiment input, .experiment textarea { font: inherit; }
+.board-toolbar button, .discussion button, .idea-form button { border: 1px solid #c6d8ca; border-radius: 7px; background: #eaf4ed; color: #22583f; padding: 7px 10px; font-size: 12px; font-weight: 650; }
+.board-toolbar button[aria-pressed="true"] { background: #22583f; color: white; }
+.canvas-help { padding: 0 16px 12px; color: var(--muted); font-size: 12px; }
+.canvas-scroll { overflow: auto; background: #f0f4f0; border-block: 1px solid var(--line); }
+.idea-canvas { position: relative; min-width: 720px; height: 440px; background-image: radial-gradient(#a5baae 1px, transparent 1px); background-size: 17px 17px; }
+.connections { position: absolute; inset: 0; pointer-events: none; }
+.connections span { position: absolute; transform-origin: left center; border-top: 2px dashed #529477; }
+.idea-card { position: absolute; width: 184px; border-radius: 10px; box-shadow: 0 5px 14px #1c3d2920; }
+.idea-card .idea-select { width: 100%; min-height: 104px; text-align: left; border: 1px solid #c7dbcc; border-left: 4px solid #76a78c; background: #fff; border-radius: inherit; padding: 12px; color: #19241f; }
+.idea-card:nth-of-type(3n) .idea-select { border-left-color: #9478b8; }
+.idea-card:nth-of-type(3n + 1) .idea-select { border-left-color: #cda464; }
+.idea-select[aria-pressed="true"] { outline: 2px solid #317556; }
+.idea-select small { display: block; padding-right: 20px; color: #4b6657; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.idea-select strong { display: block; margin: 5px 0; font-size: 13px; overflow-wrap: anywhere; }
+.idea-select p { color: #526258; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; max-height: 5.6em; overflow: auto; }
+.idea-card .idea-grip { position: absolute; right: 5px; top: 4px; border: 0; background: #f2f6f3; color: #355d48; border-radius: 5px; cursor: grab; touch-action: none; }
+.idea-grip:active { cursor: grabbing; }
+.idea-form { display: grid; gap: 8px; padding: 12px 16px; background: #f3f8f4; }
+.idea-form label { display: grid; gap: 4px; font-size: 12px; }
+.idea-form input, .idea-form textarea, .discussion input { border: 1px solid var(--line); border-radius: 7px; padding: 8px; background: white; min-width: 0; color: inherit; }
+.discussion h2, .sketch section h2 { font-size: 17px; letter-spacing: -.02em; }
+.discussion p { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.comments, .sketch-drafts ul { list-style: none; padding: 0; margin: 10px 0; }
+.comments li { background: #f3f7f4; border-radius: 7px; padding: 8px 10px; margin-bottom: 6px; font-size: 13px; overflow-wrap: anywhere; }
+.discussion form:not([hidden]) { display: flex; gap: 6px; }
+.discussion input { flex: 1; font-size: 13px; }
+.sketch { color: #f4f3fa; background: #15151d; border: 1px solid #292837; border-radius: 17px; overflow: hidden; }
+.sketch-stage { padding: clamp(20px, 4vw, 42px); background: radial-gradient(ellipse at 50% 0%, #3b3254, #1e1c2a 55%, #15151d); }
+.sketch-stage h2 { font-size: clamp(24px, 4vw, 39px); letter-spacing: -.05em; margin-bottom: 17px; }
+.sketch-form { border: 1px solid #53506a; background: #201f2d; border-radius: 13px; padding: 11px; }
+.sketch-form textarea { color: #fff; padding: 6px; }
+.sketch-form textarea::placeholder { color: #b4afc4; }
+.sketch-tools, .sketch-tools fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sketch-tools fieldset { margin: 0; border: 0; padding: 0; min-width: 0; }
+.sketch-tools fieldset label { position: relative; cursor: pointer; }
+.sketch-tools fieldset input, .reference-picker input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.sketch-tools fieldset span, .reference-picker, .save-draft, .reference-preview button { display: inline-block; border: 1px solid #57546a; border-radius: 7px; background: #272635; color: #efedf9; padding: 6px 9px; font-size: 12px; cursor: pointer; }
+.sketch-tools fieldset input:checked + span { background: #ded4f8; color: #241b39; border-color: #ded4f8; }
+.sketch-tools fieldset input:focus-visible + span, .reference-picker:focus-within { outline: 2px solid #c5adff; outline-offset: 2px; }
+.sketch-tools .save-draft { margin-left: auto; background: #cbb8f5; color: #241b39; font-weight: 700; border-color: transparent; }
+.sketch-status { margin-top: 10px; color: #ccc6de; font-size: 12px; }
+.reference-preview:not([hidden]) { display: flex; align-items: center; gap: 9px; margin-top: 10px; }
+.reference-preview img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; }
+.sketch-starters, .sketch-drafts { padding: 0 clamp(20px, 4vw, 42px) 20px; }
+.sketch-starters > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+.concept { position: relative; overflow: hidden; min-height: 126px; padding: 11px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; color: white; border: 1px solid #ffffff28; border-radius: 10px; }
+.concept.still { background: radial-gradient(ellipse at 66% 35%, #8dbba8 0%, #559182 15%, transparent 34%), linear-gradient(142deg,#304d52,#132b2f); }
+.concept.teaser { background: linear-gradient(155deg, transparent 40%, #d9886370 41%, transparent 58%), radial-gradient(ellipse at 65% 20%,#7b4557,#302033 64%); }
+.concept.campaign { background: radial-gradient(ellipse at 70% 30%,#8972c6 0%,#5c4c94 19%,transparent 35%), linear-gradient(140deg,#413068,#221e39); }
+.concept small { align-self: start; background: #15151ddd; padding: 3px 6px; border-radius: 4px; }
+.concept strong { font-size: 13px; }
+.concept > span { position: absolute; right: 8px; top: 8px; }
+.concept:hover { border-color: #e0d3ff; }
+.sketch-drafts ul { color: #ccc6de; font-size: 13px; }
+.sketch-drafts button { color: #f4f3fa; background: #24232f; border: 1px solid #3d394d; border-radius: 7px; text-align: left; width: 100%; margin-bottom: 6px; padding: 8px; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .sketch-starters > div { grid-template-columns: 1fr; } .concept { min-height: 80px; } }

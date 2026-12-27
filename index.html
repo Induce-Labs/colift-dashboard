@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coLift Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="boards.css">
+<script src="boards.js" defer></script>
+<link rel="stylesheet" href="workflows.css">
+<script src="workflows.js" defer></script>
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">⌁</span> coLift</a>
+    <nav id="navigation" aria-label="Workspace navigation"></nav>
+  </aside>
+  <main id="workspace"></main>
+  <aside class="jarvis" aria-labelledby="jarvis-title">
+    <header class="chat-header"><span class="chat-mark">✦</span><div><strong id="jarvis-title">Jarvis</strong><small>Workspace assistant</small></div><button id="reset" class="icon-button" title="New chat" aria-label="New chat">＋</button></header>
+    <div id="chat" class="chat-body" aria-live="polite"></div>
+    <form id="composer">
+      <label class="sr-only" for="message">Message Jarvis</label>
+      <textarea id="message" rows="2" placeholder="Ask Jarvis anything…" required></textarea>
+      <div class="compose-footer"><span id="chat-context"></span><button type="submit" aria-label="Send message">↑</button></div>
+    </form>
+    <p class="preview-note">Local preview · AI connection pending</p>
+  </aside>
+</div>
+</body>
+</html>

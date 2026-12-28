@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="coLift growth workspace dashboard for campaigns, experiments, roadmap planning, and AI workspace assistance.">
 <title>coLift Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M8 16a8 8 0 0 1 16 0' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10 23l6-5.5 6 5.5' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="boards.css">
 <script src="boards.js" defer></script>
@@ -11,20 +16,79 @@
 <script src="workflows.js" defer></script>
 <script src="dashboard.js" defer></script>
 </head>
-<body>
-<div class="layout">
-  <aside class="sidebar">
-    <a class="brand" href="#overview"><span class="brand-mark">⌁</span> coLift</a>
+<body class="colift-dashboard valley-dashboard">
+<div class="layout" id="app-layout">
+  <header class="mobile-topbar" aria-label="Mobile navigation">
+    <a class="mobile-brand" href="#overview" aria-label="coLift Overview">
+      <img src="public/brand/colift-logo-dark.png" alt="coLift" class="brand-logo" width="80" height="22">
+    </a>
+    <div class="mobile-topbar-actions">
+      <button type="button" id="mobile-jarvis-btn" class="pill-btn pill-btn-dark" aria-controls="jarvis-panel" aria-expanded="false">
+        <span aria-hidden="true">✦</span> Jarvis
+      </button>
+      <button type="button" id="mobile-menu-btn" class="icon-button mobile-menu-btn" aria-label="Toggle navigation menu" aria-controls="sidebar-nav" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <aside class="sidebar" id="sidebar-nav">
+    <div class="sidebar-top">
+      <a class="brand" href="#overview" aria-label="coLift Overview">
+        <img src="public/brand/colift-logo-dark.png" alt="coLift" class="brand-logo" width="80" height="22">
+      </a>
+      <button type="button" class="icon-button sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
     <nav id="navigation" aria-label="Workspace navigation"></nav>
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-pinned-card" id="sidebar-jarvis-trigger">
+        <span class="valley-goal-thumb" aria-hidden="true"></span>
+        <span class="pinned-card-copy">
+          <strong>Jarvis</strong>
+          <small>Workspace assistant</small>
+        </span>
+        <span class="pinned-card-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
   </aside>
+
   <main id="workspace"></main>
-  <aside class="jarvis" aria-labelledby="jarvis-title">
-    <header class="chat-header"><span class="chat-mark">✦</span><div><strong id="jarvis-title">Jarvis</strong><small>Workspace assistant</small></div><button id="reset" class="icon-button" title="New chat" aria-label="New chat">＋</button></header>
+
+  <div class="jarvis-backdrop" id="jarvis-backdrop" hidden></div>
+
+  <aside class="jarvis" id="jarvis-panel" aria-labelledby="jarvis-title">
+    <header class="chat-header">
+      <span class="chat-mark" aria-hidden="true">✦</span>
+      <div class="chat-header-meta">
+        <strong id="jarvis-title">Jarvis</strong>
+        <small>Workspace assistant</small>
+      </div>
+      <div class="chat-header-actions">
+        <button id="reset" type="button" class="icon-button" title="New chat" aria-label="New chat">＋</button>
+        <button id="jarvis-close" type="button" class="icon-button jarvis-close-btn" title="Close Jarvis" aria-label="Close Jarvis">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+    </header>
     <div id="chat" class="chat-body" aria-live="polite"></div>
+    <div id="prompt-chips" class="prompts" aria-label="Suggested prompts">
+      <button type="button">What should I work on next?</button>
+      <button type="button">Help me plan an experiment</button>
+      <button type="button">Summarize my customer context</button>
+    </div>
     <form id="composer">
       <label class="sr-only" for="message">Message Jarvis</label>
-      <textarea id="message" rows="2" placeholder="Ask Jarvis anything…" required></textarea>
-      <div class="compose-footer"><span id="chat-context"></span><button type="submit" aria-label="Send message">↑</button></div>
+      <div class="composer-row">
+        <textarea id="message" rows="1" placeholder="Ask Jarvis anything…" required></textarea>
+        <div class="compose-footer">
+          <span id="chat-context"></span>
+          <button type="submit" aria-label="Send message">↑</button>
+        </div>
+      </div>
     </form>
     <p class="preview-note">Local preview · AI connection pending</p>
   </aside>

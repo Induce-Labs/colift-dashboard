@@ -259,6 +259,7 @@ function renderWorkspace() {
     brain: renderBrain,
     connectors: renderConnectors,
     'memory-mcp': renderMemoryMcp,
+    seo: renderSeoAgent,
     calendar: renderCalendar,
     code: renderCodeAgent,
     'experimental-board': renderExperimentalBoard,

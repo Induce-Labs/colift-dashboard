@@ -1,0 +1,788 @@
+/* ================================================================
+   SEO AGENT WORKSPACE — Open SEO Feature Set in Valley Surface System
+   (Excludes Agent Beta & Reports; direct view inside #seo)
+   ================================================================ */
+
+.seo-root {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Top Project Bar & Grouped Section Navigation */
+.seo-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.seo-project-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seo-project-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 6px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.seo-project-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.seo-project-select {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding-right: 4px;
+  cursor: pointer;
+}
+
+.seo-project-select:focus {
+  outline: none;
+}
+
+.seo-project-domain {
+  font: 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--muted-light);
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-subtle);
+}
+
+.seo-root .mem-btn svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex: none;
+}
+
+/* Grouped SEO Navigation Strip (Dashboard | My Site | Research) */
+.seo-nav-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+
+.seo-nav-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.seo-nav-group-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--group-label);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.seo-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-nav);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.seo-nav-tab svg {
+  width: 13.5px;
+  height: 13.5px;
+  color: var(--muted-light);
+  flex: none;
+}
+
+.seo-nav-tab:hover {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.seo-nav-tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.seo-nav-tab[aria-selected="true"] svg {
+  color: #ffffff;
+}
+
+/* Dashboard Sub-tabs (Overview | Keywords | Backlinks) */
+.seo-subtabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+
+.seo-subtab {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.seo-subtab:hover {
+  color: var(--ink);
+}
+
+.seo-subtab[aria-selected="true"] {
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+/* Dismissible ChatGPT / Claude Integration Banner */
+.seo-chatbot-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.seo-chatbot-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.seo-chatbot-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.seo-chatbot-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.seo-chatbot-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+.seo-chatbot-left strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.seo-chatbot-left p {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.seo-chatbot-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Get Started 6-Step Accordion Card */
+.seo-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.seo-card-pad {
+  padding: 18px 20px;
+}
+
+.seo-get-started-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.seo-get-started-head h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.seo-get-started-head p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.seo-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.seo-progress-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.seo-progress-segments {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.seo-progress-seg {
+  width: 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-active);
+  transition: background-color 150ms ease;
+}
+
+.seo-progress-seg.is-done {
+  background: var(--ink);
+}
+
+.seo-step-list {
+  display: grid;
+}
+
+.seo-step {
+  border-top: 1px solid var(--line-subtle);
+  transition: background-color 140ms ease;
+}
+
+.seo-step:first-child {
+  border-top: 0;
+}
+
+.seo-step.is-expanded {
+  background: #f8fafc;
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+.seo-step-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--ink);
+}
+
+.seo-step-trigger:hover {
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.seo-step-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--surface-active);
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.seo-step.is-done .seo-step-icon {
+  background: #ecfaf3;
+  color: #15803d;
+}
+
+.seo-step-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.seo-step-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.seo-step-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seo-step-text strong {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.seo-step-text small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.seo-step-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--muted-light);
+  flex: none;
+  transition: transform 150ms ease;
+}
+
+.seo-step.is-expanded .seo-step-chevron {
+  transform: rotate(180deg);
+  color: var(--ink);
+}
+
+.seo-step-body {
+  padding: 0 20px 18px 60px;
+  display: grid;
+  gap: 10px;
+}
+
+.seo-step-form-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.seo-step-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seo-step-inline input {
+  flex: 1;
+  min-width: 200px;
+  max-width: 420px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-control);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.seo-step-inline input:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.seo-skip-btn {
+  justify-self: start;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.seo-skip-btn:hover {
+  color: var(--ink);
+}
+
+/* KPI Grid, Charts & Tables */
+.seo-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.seo-kpi-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 17px;
+  min-width: 0;
+}
+
+.seo-kpi-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.seo-kpi-value {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.seo-kpi-delta {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-light);
+}
+
+.seo-delta-up {
+  color: #16a34a;
+}
+
+.seo-delta-down {
+  color: #dc2626;
+}
+
+/* Full-width Edge-to-Edge SVG Chart Card */
+.seo-chart-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.seo-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.seo-chart-head h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.seo-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.seo-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seo-chart-svg {
+  display: block;
+  width: 100%;
+  height: 196px;
+}
+
+.seo-chart-axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted-light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Data Tables */
+.seo-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.seo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.seo-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--group-label);
+  border-bottom: 1px solid var(--line-structural);
+  white-space: nowrap;
+}
+
+.seo-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line-subtle);
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.seo-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.seo-table tbody tr:hover {
+  background: var(--surface-subtle);
+}
+
+.seo-num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.seo-mono {
+  font: 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--muted);
+}
+
+/* Difficulty, Rank & Intent Pills */
+.seo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.seo-pill--easy { background: #ecfaf3; color: #15803d; }
+.seo-pill--med { background: #fef7e8; color: #9a5b13; }
+.seo-pill--hard { background: #fef2f2; color: #b91c1c; }
+.seo-pill--info { background: #eff6ff; color: #1d4ed8; }
+.seo-pill--purple { background: #f4f1fe; color: #5b3fa6; }
+.seo-pill--neutral { background: var(--surface-active); color: var(--ink-secondary); }
+
+/* Site Audit Health Gauge & Issues */
+.seo-audit-top {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.seo-gauge-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.seo-gauge-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+}
+
+.seo-gauge-wrap svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.seo-gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.seo-gauge-center strong {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.seo-gauge-center span {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.seo-issue-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.seo-issue-row:first-child {
+  border-top: 0;
+}
+
+.seo-issue-row.is-resolved {
+  opacity: 0.6;
+}
+
+/* Two-Column Cards & AI Visibility Engines */
+.seo-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.seo-engine-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.seo-engine-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 16px;
+  min-width: 0;
+}
+
+.seo-engine-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-active);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.seo-engine-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .seo-kpi-grid,
+  .seo-engine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seo-two-col,
+  .seo-audit-top {
+    grid-template-columns: 1fr;
+  }
+
+  .seo-nav-group + .seo-nav-group {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .seo-kpi-grid,
+  .seo-engine-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .seo-step-body {
+    padding: 0 16px 16px 16px;
+  }
+
+  .seo-step-inline input {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .seo-card-pad,
+  .seo-chart-card {
+    padding: 14px 15px;
+  }
+}

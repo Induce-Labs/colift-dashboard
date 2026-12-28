@@ -1359,6 +1359,10 @@ h1, h2, h3, p {
     padding: 18px 16px 44px;
   }
 
+  .utility-pills [data-open-jarvis] {
+    display: none;
+  }
+
   .agent-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

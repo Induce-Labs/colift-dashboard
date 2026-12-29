@@ -1,6 +1,6 @@
 /* ================================================================
    coLift Memory Layer — Stateful Local-First Modules
-   Includes: Memory Hub, Company Knowledge, Contexto, Collections,
+   Includes: Memory Hub, Company Knowledge, Added Items, Collections,
    Brain (Visual Mind Map), Connectors, and Memory MCP
    ================================================================ */
 
@@ -250,7 +250,7 @@ const DEFAULT_CONTEXTO_ITEMS = [
 
 const DEFAULT_BRAIN_GRAPH = {
   nodes: [
-    { id: 'root', title: 'coLift Memory', kind: 'Core', color: '#111111', x: 370, y: 260, root: true, notes: 'Central memory graph connecting Company Knowledge, Contexto items, Collections, Connectors, and MCP clients.' },
+    { id: 'root', title: 'coLift Memory', kind: 'Core', color: '#111111', x: 370, y: 260, root: true, notes: 'Central memory graph connecting Company Knowledge, Added Items, Collections, Connectors, and MCP clients.' },
     { id: 'n-ck', title: 'Company Knowledge', kind: 'Knowledge', color: '#f2bc79', x: 220, y: 138, notes: 'Predefined onboarding knowledge and custom positioning guidelines.' },
     { id: 'n-icp', title: 'ICP & Personas', kind: 'Knowledge', color: '#f2bc79', x: 92, y: 74, notes: 'Seed to Series B SaaS founders and Heads of Growth.' },
     { id: 'n-voice', title: 'Brand Voice', kind: 'Knowledge', color: '#f2bc79', x: 92, y: 196, notes: 'Calm, crisp editorial SaaS tone with measurable outcomes.' },
@@ -284,7 +284,7 @@ const DEFAULT_CONNECTORS = [
     id: 'telegram',
     name: 'Telegram',
     category: 'Messaging',
-    description: 'Forward messages, links, voice notes, and channel highlights directly into Contexto via your private bot.',
+    description: 'Forward messages, links, voice notes, and channel highlights directly into Added Items via your private bot.',
     connected: true,
     syncMode: 'Real-time',
     targetCollection: 'links',
@@ -380,7 +380,7 @@ const DEFAULT_CONNECTORS = [
     id: 'gmail',
     name: 'Gmail',
     category: 'Messaging',
-    description: 'Extract customer replies, newsletter research, and high-signal buyer threads into Contexto.',
+    description: 'Extract customer replies, newsletter research, and high-signal buyer threads into Added Items.',
     connected: false,
     syncMode: 'Manual',
     targetCollection: 'texts',
@@ -417,11 +417,11 @@ const DEFAULT_MCP_CONFIG = {
 };
 
 const MCP_TOOL_DEFS = [
-  { id: 'memory.search_contexto', scope: 'Read', description: 'Search saved Contexto items across links, quotes, screenshots, and files.' },
+  { id: 'memory.search_contexto', scope: 'Read', description: 'Search Added Items across links, quotes, screenshots, and files.' },
   { id: 'memory.get_company_knowledge', scope: 'Read', description: 'Retrieve active predefined and custom Company Knowledge entries.' },
   { id: 'memory.list_collections', scope: 'Read', description: 'List all Collections folders and inspect saved item counts.' },
   { id: 'memory.query_brain_graph', scope: 'Read', description: 'Traverse Brain mind map nodes, notes, and semantic connections.' },
-  { id: 'memory.save_item', scope: 'Write', description: 'Save new web clips, highlights, or notes into Contexto & Collections.' },
+  { id: 'memory.save_item', scope: 'Write', description: 'Save new web clips, highlights, or notes into Added Items & Collections.' },
   { id: 'memory.sync_connector', scope: 'Action', description: 'Trigger an on-demand sync for Telegram, Google Drive, or Notion.' },
 ];
 
@@ -459,7 +459,7 @@ function memorySubnavHtml(activeId) {
   const tabs = [
     ['memory', 'Memory Hub'],
     ['company-knowledge', 'Company Knowledge'],
-    ['contexto', 'Contexto'],
+    ['contexto', 'Added Items'],
     ['collections', 'Collections'],
     ['brain', 'Brain'],
     ['connectors', 'Connectors'],
@@ -503,7 +503,7 @@ function renderMemoryHub(root) {
     },
     {
       id: 'contexto',
-      title: 'Contexto',
+      title: 'Added Items',
       desc: 'Recent saved items feed across links, highlighted quotes, imported folders, screenshots, and files.',
       stat: `${contexto.length} saved items`,
       dot: '#eca5c4',
@@ -512,7 +512,7 @@ function renderMemoryHub(root) {
       id: 'collections',
       title: 'Collections',
       desc: 'Browse your saved content library by format or create your own custom pastel collections.',
-      stat: `${collections.length} collections`,
+      stat: `${collections.filter(c => !c.builtin).length} collections`,
       dot: '#a99af4',
     },
     {
@@ -546,7 +546,7 @@ function renderMemoryHub(root) {
         <span class="mem-kpi-sub">${activeKnowledge} active in Memory</span>
       </div>
       <div class="mem-kpi-card">
-        <span class="mem-kpi-label">Contexto items</span>
+        <span class="mem-kpi-label">Added Items</span>
         <strong class="mem-kpi-value">${contexto.length}</strong>
         <span class="mem-kpi-sub">Across ${collections.length} collections</span>
       </div>
@@ -830,10 +830,10 @@ function renderContexto(root) {
         <button type="button" class="mem-btn mem-btn-primary" data-ctx-add>＋ Save item</button>
       </div>
     </div>
-    <div class="mem-filters" data-ctx-filters role="group" aria-label="Filter Contexto by collection"></div>
+    <div class="mem-filters" data-ctx-filters role="group" aria-label="Filter Added Items by collection"></div>
     <form class="mem-form-card" data-ctx-form hidden>
       <div class="mem-form-header">
-        <h3>Save to Contexto</h3>
+        <h3>Save to Added Items</h3>
         <button type="button" class="mem-btn mem-btn-sm" data-ctx-cancel>Cancel</button>
       </div>
       <div class="mem-form-grid">
@@ -847,7 +847,7 @@ function renderContexto(root) {
       </div>
       <div class="mem-form-footer">
         <button type="button" class="mem-btn" data-ctx-cancel-2>Cancel</button>
-        <button type="submit" class="mem-btn mem-btn-primary">Save to Contexto</button>
+        <button type="submit" class="mem-btn mem-btn-primary">Save to Added Items</button>
       </div>
     </form>
     <p class="mem-notice" data-ctx-notice role="status"></p>
@@ -910,7 +910,7 @@ function renderContexto(root) {
         </div>
       </article>`;
     }).join('');
-    noticeEl.textContent = noticeText || `${visible.length} recent saved ${visible.length === 1 ? 'item' : 'items'} in Contexto.`;
+    noticeEl.textContent = noticeText || `${visible.length} recent saved ${visible.length === 1 ? 'item' : 'items'} in Added Items.`;
   }
 
   searchInput.addEventListener('input', () => { query = searchInput.value; draw(); });
@@ -943,7 +943,7 @@ function renderContexto(root) {
     });
     form.reset();
     form.hidden = true;
-    persist(`Saved “${title}” to Contexto.`);
+    persist(`Saved “${title}” to Added Items.`);
     draw();
   });
 
@@ -961,7 +961,7 @@ function renderContexto(root) {
     const delBtn = e.target.closest('[data-ctx-del]');
     if (delBtn) {
       items = items.filter(i => i.id !== delBtn.dataset.ctxDel);
-      persist('Removed item from Contexto.');
+      persist('Removed item from Added Items.');
       draw();
     }
   });
@@ -977,7 +977,6 @@ function renderCollections(root) {
   let collections = getCollections();
   let items = getContexto();
   let selectedId = null;
-  let query = '';
   let noticeText = '';
 
   const palette = [
@@ -990,15 +989,6 @@ function renderCollections(root) {
   ];
 
   root.innerHTML = `${memorySubnavHtml('collections')}
-    <div class="mem-topbar">
-      <div class="mem-search-wrap">
-        ${searchIconSvg()}
-        <input type="search" class="mem-search" data-col-search placeholder="Search your saved items…">
-      </div>
-      <div class="mem-actions">
-        <button type="button" class="mem-btn mem-btn-primary" data-col-new>＋ New collection</button>
-      </div>
-    </div>
     <form class="mem-form-card" data-col-form hidden>
       <div class="mem-form-header">
         <h3>Create your own collection</h3>
@@ -1029,7 +1019,6 @@ function renderCollections(root) {
     <div class="collections-grid" data-col-grid></div>
     <section class="collection-detail" data-col-detail hidden></section>`;
 
-  const searchInput = root.querySelector('[data-col-search]');
   const form = root.querySelector('[data-col-form]');
   const noticeEl = root.querySelector('[data-col-notice]');
   const gridEl = root.querySelector('[data-col-grid]');
@@ -1047,8 +1036,7 @@ function renderCollections(root) {
       detailEl.hidden = true;
       return;
     }
-    const q = query.trim().toLowerCase();
-    const colItems = items.filter(i => i.collectionId === col.id && (!q || [i.title, i.snippet, i.source].join(' ').toLowerCase().includes(q)));
+    const colItems = items.filter(i => i.collectionId === col.id);
     detailEl.hidden = false;
     detailEl.innerHTML = `
       <div class="collection-detail-head">
@@ -1121,12 +1109,8 @@ function renderCollections(root) {
   }
 
   function draw() {
-    const q = query.trim().toLowerCase();
-    const visibleCols = collections.filter(col => {
-      if (!q) return true;
-      const hasMatchingItem = items.some(i => i.collectionId === col.id && [i.title, i.snippet, i.source].join(' ').toLowerCase().includes(q));
-      return hasMatchingItem || col.name.toLowerCase().includes(q) || col.description.toLowerCase().includes(q);
-    });
+    // Built-in formats still categorise saved items, but only user-made collections get a folder here.
+    const visibleCols = collections.filter(col => !col.builtin);
 
     gridEl.innerHTML = visibleCols.map(col => {
       const count = items.filter(i => i.collectionId === col.id).length;
@@ -1154,7 +1138,7 @@ function renderCollections(root) {
         <span>Add a custom collection folder for your campaigns, research, or assets.</span>
       </button>`;
 
-    noticeEl.textContent = noticeText || `${collections.length} collections · Click any folder to inspect or add saved items.`;
+    noticeEl.textContent = noticeText;
     drawDetail();
   }
 
@@ -1163,8 +1147,6 @@ function renderCollections(root) {
     form.elements.name.focus();
   }
 
-  searchInput.addEventListener('input', () => { query = searchInput.value; draw(); });
-  root.querySelector('[data-col-new]').addEventListener('click', openCreateForm);
   root.querySelectorAll('[data-col-cancel], [data-col-cancel-2]').forEach(b => b.addEventListener('click', () => { form.hidden = true; }));
 
   gridEl.addEventListener('click', e => {
@@ -1709,7 +1691,7 @@ function renderMemoryMcp(root) {
       return { tool: toolName, matchedNodes: nodes.length, totalEdges: brain.edges.length, nodes: nodes.slice(0, 6).map(({ id, title, kind }) => ({ id, title, kind })) };
     }
     if (toolName === 'memory.save_item') {
-      return { tool: toolName, ok: true, preview: 'Ready to accept write payloads into Contexto once connected to a live workspace backend.' };
+      return { tool: toolName, ok: true, preview: 'Ready to accept write payloads into Added Items once connected to a live workspace backend.' };
     }
     return { tool: toolName, ok: true, connectedSources: getConnectors().filter(c => c.connected).map(c => c.name) };
   }
@@ -1731,7 +1713,7 @@ function renderMemoryMcp(root) {
           <div class="mcp-card-head">
             <div>
               <h2>Memory MCP Server</h2>
-              <p>Connect external AI clients directly to coLift Company Knowledge, Contexto, Collections, and Brain.</p>
+              <p>Connect external AI clients directly to coLift Company Knowledge, Added Items, Collections, and Brain.</p>
             </div>
             <div class="mem-actions">
               <span class="status-pill">

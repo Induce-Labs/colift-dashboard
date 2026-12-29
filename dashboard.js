@@ -17,7 +17,7 @@ const agents = [
 const overview = ['overview', 'Overview', '▥', 'Your growth workspace at a glance.'];
 const memoryPages = [
   ['company-knowledge', 'Company Knowledge', '◧', 'Organize predefined onboarding knowledge and add custom company context in one place.'],
-  ['contexto', 'Contexto', '◷', 'Your recent saved items across links, quotes, folders, screenshots, and files.'],
+  ['contexto', 'Added Items', '◷', 'Your recent saved items across links, quotes, folders, screenshots, and files.'],
   ['collections', 'Collections', '◫', 'Browse your saved content library by format or create your own collections.'],
   ['brain', 'Brain', '◎', 'Explore and connect your memory layer on an interactive visual mind map.'],
   ['connectors', 'Connectors', '☍', 'Connect Telegram, Google Drive, Notion, and other tools directly into Memory.'],
@@ -192,10 +192,11 @@ function drawMountains(canvas) {
   ctx.clearRect(0, 0, width, height);
 
   const isNarrow = width < 520;
+  const dark = document.documentElement.dataset.theme === 'dark';
   const wash = ctx.createLinearGradient(width * (isNarrow ? 0.35 : 0.25), 0, width, height);
-  wash.addColorStop(0, 'rgba(255, 255, 255, 0)');
-  wash.addColorStop(0.6, 'rgba(226, 238, 248, 0.26)');
-  wash.addColorStop(1, 'rgba(198, 220, 237, 0.46)');
+  wash.addColorStop(0, dark ? 'rgba(15, 15, 17, 0)' : 'rgba(255, 255, 255, 0)');
+  wash.addColorStop(0.6, dark ? 'rgba(62, 96, 128, 0.16)' : 'rgba(226, 238, 248, 0.26)');
+  wash.addColorStop(1, dark ? 'rgba(62, 96, 128, 0.3)' : 'rgba(198, 220, 237, 0.46)');
   ctx.fillStyle = wash;
   ctx.fillRect(0, 0, width, height);
 
@@ -367,6 +368,10 @@ document.addEventListener('keydown', event => {
 });
 
 window.addEventListener('resize', () => {
+  if (currentCanvas) drawMountains(currentCanvas);
+});
+
+window.addEventListener('themechange', () => {
   if (currentCanvas) drawMountains(currentCanvas);
 });
 

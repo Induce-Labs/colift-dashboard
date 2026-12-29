@@ -1,0 +1,205 @@
+/* ================================================================
+   DARK MODE
+   Loaded last. Everything is scoped to [data-theme="dark"], so the
+   light theme is untouched.
+   ================================================================ */
+
+/* Theme toggle (both themes) */
+.theme-toggle svg { width: 14px; height: 14px; }
+.theme-toggle .icon-sun { display: none; }
+.sidebar-top .theme-toggle { margin-left: auto; }
+.sidebar-top .sidebar-close-btn { margin-left: 6px; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0f11;
+  --surface: #16161a;
+  --surface-subtle: #17171a;
+  --surface-hover: #1c1c20;
+  --surface-active: #26262b;
+  --ink: #f4f4f5;
+  --ink-secondary: #d4d4d8;
+  --ink-nav: #b4b4bd;
+  --muted: #9d9da7;
+  --muted-light: #85858f;
+  --group-label: #71717a;
+  --line: #2a2a30;
+  --line-structural: #232328;
+  --line-subtle: #202025;
+  --line-control: #36363d;
+  --accent: #f4f4f5;
+  --status-green: #22c55e;
+  --status-red: #f87171;
+}
+
+[data-theme="dark"] :focus-visible { outline-color: var(--ink); }
+[data-theme="dark"] .nav-icon { color: var(--muted-light); }
+[data-theme="dark"] .nav-link:hover .nav-icon { color: var(--ink-secondary); }
+[data-theme="dark"] .nav-link[aria-current="page"] .nav-icon { color: var(--ink); }
+
+/* ---- Inverted (ink) surfaces need dark text ---- */
+[data-theme="dark"] .pill-btn-dark,
+[data-theme="dark"] .hero a,
+[data-theme="dark"] .banner-step-card:hover .step-pill,
+[data-theme="dark"] .jarvis .chat-mark,
+[data-theme="dark"] .compose-footer button[type="submit"],
+[data-theme="dark"] .discussion button,
+[data-theme="dark"] .idea-form button[type="submit"],
+[data-theme="dark"] .sketch-tools fieldset input:checked + span,
+[data-theme="dark"] .sketch-tools .save-draft,
+[data-theme="dark"] .flow-surface button.flow-primary,
+[data-theme="dark"] .flow-surface button[aria-pressed="true"],
+[data-theme="dark"] .seo-project-avatar,
+[data-theme="dark"] .seo-nav-tab[aria-selected="true"],
+[data-theme="dark"] .seo-nav-tab[aria-selected="true"] svg,
+[data-theme="dark"] .memory-tab[aria-current="page"],
+[data-theme="dark"] .memory-tab[aria-current="page"] svg,
+[data-theme="dark"] .mem-btn-primary,
+[data-theme="dark"] .brain-node.is-root {
+  color: var(--bg);
+}
+
+[data-theme="dark"] .pill-btn-dark:hover,
+[data-theme="dark"] .hero a:hover,
+[data-theme="dark"] .compose-footer button[type="submit"]:hover,
+[data-theme="dark"] .discussion button:hover,
+[data-theme="dark"] .idea-form button[type="submit"]:hover,
+[data-theme="dark"] .sketch-tools .save-draft:hover,
+[data-theme="dark"] .flow-surface button.flow-primary:hover,
+[data-theme="dark"] .flow-surface button[aria-pressed="true"]:hover,
+[data-theme="dark"] .mem-btn-primary:hover {
+  background: #d4d4d8;
+  border-color: #d4d4d8;
+  color: var(--bg);
+}
+
+[data-theme="dark"] .brain-node.is-root .brain-node-kind { color: rgba(15, 15, 17, 0.65); }
+
+/* ---- Hover states that used light greys ---- */
+[data-theme="dark"] .agent-card:hover,
+[data-theme="dark"] .mem-hub-card:hover,
+[data-theme="dark"] .ctx-item:hover,
+[data-theme="dark"] .ck-template-btn:hover {
+  background: var(--surface-hover);
+  border-color: #45454e;
+}
+
+[data-theme="dark"] .idea-form button:hover,
+[data-theme="dark"] .flow-surface select:hover,
+[data-theme="dark"] .mem-btn:hover:not(.mem-btn-primary),
+[data-theme="dark"] .ck-card:hover,
+[data-theme="dark"] .connector-card:hover {
+  border-color: #45454e;
+}
+
+/* ---- Overview banner + embedded Jarvis ---- */
+[data-theme="dark"] .valley-banner-frame {
+  background:
+    radial-gradient(62% 78% at 14% 12%, rgba(62, 96, 128, 0.7) 0%, rgba(39, 66, 92, 0.4) 48%, transparent 78%),
+    radial-gradient(60% 60% at 84% 92%, rgba(42, 84, 124, 0.8) 0%, rgba(33, 62, 90, 0.4) 54%, transparent 82%),
+    linear-gradient(135deg, #1d3a54 0%, #27465f 28%, #34536b 52%, #213f5a 78%, #172d44 100%);
+}
+
+[data-theme="dark"] .valley-banner-inner {
+  background: rgba(17, 21, 27, 0.86);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .banner-right { border-color: rgba(255, 255, 255, 0.09); }
+
+[data-theme="dark"] .banner-sparkle,
+[data-theme="dark"] .banner-section-header h2 { color: #b6c6d8; }
+
+[data-theme="dark"] .banner-step-card,
+[data-theme="dark"] .jarvis.jarvis--embedded .chat-intro,
+[data-theme="dark"] .jarvis.jarvis--embedded .prompts button,
+[data-theme="dark"] .jarvis.jarvis--embedded #composer,
+[data-theme="dark"] .jarvis.jarvis--embedded .chat-header-actions .icon-button,
+[data-theme="dark"] .message {
+  background: #1b1d22;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .banner-step-card:hover,
+[data-theme="dark"] .jarvis.jarvis--embedded .prompts button:hover,
+[data-theme="dark"] .jarvis.jarvis--embedded .chat-header-actions .icon-button:hover {
+  background: #24272e;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .user-message { background: var(--surface-active); }
+[data-theme="dark"] .jarvis.jarvis--embedded .chat-header-meta small { color: #94a3b8; }
+[data-theme="dark"] .jarvis.jarvis--embedded .chat-header-actions .icon-button { color: var(--ink-secondary); }
+[data-theme="dark"] .step-pill { background: #24272e; }
+[data-theme="dark"] #composer:focus-within { box-shadow: 0 0 0 1.5px var(--ink); }
+
+[data-theme="dark"] .sidebar-backdrop,
+[data-theme="dark"] .jarvis-backdrop { background: rgba(0, 0, 0, 0.6); }
+
+@media (max-width: 920px) {
+  [data-theme="dark"] .mobile-topbar { background: rgba(15, 15, 17, 0.94); }
+}
+
+/* ---- Boards ---- */
+[data-theme="dark"] .idea-canvas,
+[data-theme="dark"] .brain-viewport {
+  background-image: radial-gradient(#34343b 1px, transparent 1px);
+}
+
+[data-theme="dark"] .idea-select[aria-pressed="true"],
+[data-theme="dark"] .brain-node.is-selected { box-shadow: 0 0 0 2px var(--ink); }
+
+[data-theme="dark"] .sketch-stage {
+  background: linear-gradient(135deg, #17222d 0%, #15181d 52%, #18212b 100%);
+}
+
+[data-theme="dark"] .sketch-form {
+  background: #1b1d22;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .sketch-status { color: #a8b4c4; }
+[data-theme="dark"] .brain-edge-path { stroke: #43434c; }
+[data-theme="dark"] .brain-edge-path.is-highlighted { stroke: var(--ink); }
+
+/* ---- Tinted badges, pills and phases ---- */
+[data-theme="dark"] .phase-0,
+[data-theme="dark"] .seo-pill--med { background: #33270f; color: #f6cd8b; }
+[data-theme="dark"] .phase-1,
+[data-theme="dark"] .mem-badge--custom,
+[data-theme="dark"] .seo-pill--purple,
+[data-theme="dark"] .ctx-format-pill--lavender { background: #272043; color: #c4b5fd; }
+[data-theme="dark"] .phase-2,
+[data-theme="dark"] .mem-badge--active,
+[data-theme="dark"] .seo-pill--easy,
+[data-theme="dark"] .ctx-format-pill--mint,
+[data-theme="dark"] .seo-step.is-done .seo-step-icon { background: #10291c; color: #86e2ad; }
+[data-theme="dark"] .phase-3,
+[data-theme="dark"] .ctx-format-pill--slate { background: #26262b; color: #cbd5e1; }
+[data-theme="dark"] .mem-badge--predefined,
+[data-theme="dark"] .seo-pill--info,
+[data-theme="dark"] .ctx-format-pill--blue { background: #152642; color: #9cc3fb; }
+[data-theme="dark"] .seo-pill--hard { background: #341719; color: #fca5a5; }
+[data-theme="dark"] .ctx-format-pill--pink { background: #3a1728; color: #f9a8d4; }
+[data-theme="dark"] .ctx-format-pill--peach { background: #382012; color: #fdba74; }
+[data-theme="dark"] .roadmap-today { background: #14233c; }
+[data-theme="dark"] .seo-step.is-expanded { background: var(--surface-subtle); }
+[data-theme="dark"] .seo-step-trigger:hover { background: rgba(255, 255, 255, 0.03); }
+[data-theme="dark"] .seo-delta-up { color: #4ade80; }
+[data-theme="dark"] .seo-delta-down { color: #f87171; }
+[data-theme="dark"] .mem-btn-danger:hover { background: #341719; border-color: #7f1d1d; color: #fca5a5; }
+
+/* Folders keep their pastel artwork; only the selection ring changes. */
+[data-theme="dark"] .folder-card.is-selected {
+  box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 4.5px var(--ink);
+}
+[data-theme="dark"] .folder-create-card:not(:hover) { border-color: var(--line-control); }
+
+/* ---- Near-black colours set from JavaScript ---- */
+[data-theme="dark"] [style*="background:#111111"] { background: var(--ink) !important; }
+[data-theme="dark"] svg [stroke="#111111"] { stroke: var(--ink); }
+[data-theme="dark"] svg [stroke="#f2f2f3"],
+[data-theme="dark"] svg [stroke="#eaeaea"] { stroke: var(--line); }

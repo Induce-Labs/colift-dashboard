@@ -125,7 +125,7 @@ function renderCalendar(root) {
       form.elements.end.reportValidity();
       return;
     }
-    const entry = {id: selected ?? crypto.randomUUID(), title: title.trim(), track: track.trim(), start, end, status};
+    const entry = {id: selected ?? coliftUid(), title: title.trim(), track: track.trim(), start, end, status};
     const index = entries.findIndex(item => item.id === entry.id);
     if (index === -1) entries.push(entry);
     else entries[index] = entry;

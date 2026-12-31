@@ -1,6 +1,8 @@
-import { ModulePlaceholder } from '@/shared/components';
+'use client';
+
+import { PreviewPage } from '@/core/page/WorkspacePage';
 import { manifest } from '../manifest';
 
 export function OutcomeScreen() {
-  return <ModulePlaceholder manifest={manifest} />;
+  return <PreviewPage id="outcome" title={manifest.title} description={manifest.description} />;
 }

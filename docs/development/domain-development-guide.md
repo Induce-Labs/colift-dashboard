@@ -23,7 +23,7 @@ Your page is in `app/(workspace)/<route>/page.tsx` and only renders your screen.
 
 Import from `@/shared/components`: `Button`, `Input`, `Select`, `Card`, `Dialog`, `Table`, `PageHeader`, `EmptyState`, `LoadingState`, `ErrorState`. Navigation comes from the shell.
 
-Use the colour tokens (`bg-bg`, `text-ink`, `text-muted`, `border-line`), not fixed colours, so both themes work. If a shared component is missing something, propose the change to the platform team rather than copying it.
+Existing screens use the classes in `src/shared/styles/dashboard`. For new UI, use the colour tokens (`bg-bg`, `text-ink`, `text-muted`, `border-line`), not fixed colours, so both themes work. If a shared component is missing something, propose the change to the platform team rather than copying it.
 
 ## TypeScript
 

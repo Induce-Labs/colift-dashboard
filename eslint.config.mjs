@@ -26,7 +26,7 @@ const noDeepImports = {
 };
 
 const config = [
-  { ignores: ['.next/**', 'node_modules/**', 'public/**', 'src/legacy/**', 'next-env.d.ts'] },
+  { ignores: ['.next/**', 'node_modules/**', 'public/**', 'next-env.d.ts'] },
   ...next,
   ...typescript,
   { rules: { 'import/no-cycle': 'error' } },

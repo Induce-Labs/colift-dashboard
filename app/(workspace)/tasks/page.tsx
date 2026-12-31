@@ -1,6 +1,4 @@
-import { TasksScreen, manifest } from '@/features/tasks';
-
-export const metadata = { title: manifest.title };
+import { TasksScreen } from '@/features/tasks';
 
 export default function Page() {
   return <TasksScreen />;

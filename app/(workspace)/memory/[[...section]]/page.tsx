@@ -1,7 +1,10 @@
 import { notFound } from 'next/navigation';
 import { MemoryScreen, manifest } from '@/domains/memory';
 
-export const metadata = { title: manifest.title };
+// Prerendered like every other page, so opening it never shows a loading flash.
+export function generateStaticParams() {
+  return [{ section: [] }, ...(manifest.sections ?? []).map((item) => ({ section: [item.id] }))];
+}
 
 export default async function Page({ params }: { params: Promise<{ section?: string[] }> }) {
   const [section, ...rest] = (await params).section ?? [];

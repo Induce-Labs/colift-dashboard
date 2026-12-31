@@ -1,75 +1,141 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useState, type ReactNode } from 'react';
+import { NavIcon } from '@/shared/components/NavIcon';
 import { cn } from '@/shared/lib/cn';
+import { AssistantProvider, useAssistant } from '../assistant/AssistantProvider';
+import { JarvisPanel } from '../assistant/JarvisPanel';
 import { ThemeToggle } from '../theme/ThemeToggle';
+import { useTheme, useThemeSync } from '../theme/useTheme';
+import { agentPages, hashRoutes, memoryPages, routeId, workspacePages } from './routes';
 
-export interface NavGroup {
-  label: string;
-  items: { href: string; title: string }[];
+export function AppShell({ children }: { children: ReactNode }) {
+  return (
+    <AssistantProvider>
+      <Shell>{children}</Shell>
+    </AssistantProvider>
+  );
 }
 
-export function AppShell({ groups, children }: { groups: NavGroup[]; children: ReactNode }) {
+function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const id = routeId(pathname);
+  const { setOpen, open } = useAssistant();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [agentsOpen, setAgentsOpen] = useState(true);
+  const [shownPath, setShownPath] = useState(pathname);
+  useThemeSync();
+
+  // Close overlays when the page changes.
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setSidebarOpen(false);
+    if (agentPages.some(([agent]) => agent === id)) setAgentsOpen(true);
+  }
+  useEffect(() => setOpen(false), [pathname, setOpen]);
+
+  useEffect(() => {
+    const forward = () => {
+      const target = hashRoutes[window.location.hash.slice(1)];
+      if (target) router.replace(target);
+    };
+    forward();
+    window.addEventListener('hashchange', forward);
+    return () => window.removeEventListener('hashchange', forward);
+  }, [router]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setSidebarOpen(false);
+      setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [setOpen]);
+
+  const focusJarvis = () => {
+    setSidebarOpen(false);
+    if (id !== 'overview') return setOpen(true);
+    document.querySelector('#jarvis-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.querySelector<HTMLTextAreaElement>('#message')?.focus();
+  };
+
+  const link = (page: string, label: string) => (
+    <Link key={page} className="nav-link" href={hashRoutes[page] ?? '/'} aria-current={page === id ? 'page' : undefined} onClick={() => setSidebarOpen(false)}>
+      <span className="nav-icon" aria-hidden="true"><NavIcon id={page} /></span>
+      <span>{label}</span>
+    </Link>
+  );
+
+  const context = [...memoryPages, ...agentPages, ...workspacePages, ['memory', 'Memory'], ['analytics', 'Analytics'], ['overview', 'Overview']].find(([page]) => page === id)?.[1] ?? 'Overview';
 
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[218px_minmax(0,1fr)]">
-      <header className="flex h-13 items-center justify-between border-b border-line px-4 md:hidden">
-        <Logo />
-        <div className="flex gap-2">
+    <div className="layout" id="app-layout">
+      <header className="mobile-topbar" aria-label="Mobile navigation">
+        <Link className="mobile-brand" href="/" aria-label="coLift Overview"><Logo /></Link>
+        <div className="mobile-topbar-actions">
+          <button type="button" className="pill-btn pill-btn-dark" aria-controls="jarvis-panel" aria-expanded={open} onClick={focusJarvis}>
+            <span aria-hidden="true">✦</span> Jarvis
+          </button>
           <ThemeToggle />
-          <button type="button" aria-expanded={open} aria-controls="workspace-nav" onClick={() => setOpen(!open)} className="rounded-lg border border-line px-2.5 text-xs">
-            Menu
+          <button type="button" className="icon-button mobile-menu-btn" aria-label="Toggle navigation menu" aria-controls="sidebar-nav" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(!sidebarOpen)}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" /></svg>
           </button>
         </div>
       </header>
 
-      <aside id="workspace-nav" className={cn('border-r border-line md:sticky md:top-0 md:block md:h-screen md:overflow-y-auto', !open && 'hidden')}>
-        <div className="hidden items-center justify-between p-4 md:flex">
-          <Logo />
+      <div className="sidebar-backdrop" hidden={!sidebarOpen} onClick={() => setSidebarOpen(false)} />
+
+      <aside className={cn('sidebar', sidebarOpen && 'is-open')} id="sidebar-nav">
+        <div className="sidebar-top">
+          <Link className="brand" href="/" aria-label="coLift Overview"><Logo /></Link>
           <ThemeToggle />
+          <button type="button" className="icon-button sidebar-close-btn" aria-label="Close navigation menu" onClick={() => setSidebarOpen(false)}>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+          </button>
         </div>
-        <nav aria-label="Workspace navigation" className="px-3 pb-4">
-          {groups.map((group) => (
-            <div key={group.label} className="mt-4">
-              <p className="px-2 pb-1.5 text-[10px] font-medium tracking-widest text-muted uppercase">{group.label}</p>
-              {group.items.map((item) => {
-                const current = pathname === item.href || pathname.startsWith(item.href + '/');
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={current ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
-                    className={cn('block rounded-lg px-2 py-1.5 text-[12.5px]', current ? 'bg-active font-medium text-ink' : 'text-ink-nav hover:bg-hover')}
-                  >
-                    {item.title}
-                  </Link>
-                );
-              })}
+        <nav id="navigation" aria-label="Workspace navigation">
+          <p className="nav-heading">Workspace</p>
+          <div className="memory-group">
+            {link('memory', 'Memory')}
+            <div className="memory-links" role="group" aria-label="Memory pages">
+              {link('overview', 'Overview')}
+              {memoryPages.map(([page, label]) => link(page, label))}
             </div>
-          ))}
+          </div>
+          {workspacePages.map(([page, label]) => link(page, label))}
+          <details open={agentsOpen} onToggle={(event) => setAgentsOpen(event.currentTarget.open)}>
+            <summary>Agents</summary>
+            <div className="agent-links">{agentPages.map(([page, label]) => link(page, label))}</div>
+          </details>
+          <div className="analytics-link">{link('analytics', 'Analytics')}</div>
         </nav>
+        <div className="sidebar-footer">
+          <button type="button" className="sidebar-pinned-card" onClick={focusJarvis}>
+            <span className="valley-goal-thumb" aria-hidden="true" />
+            <span className="pinned-card-copy">
+              <strong>Jarvis</strong>
+              <small>Workspace assistant</small>
+            </span>
+            <span className="pinned-card-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
       </aside>
 
-      <main className="min-w-0">
-        <div className="mx-auto max-w-[1100px] px-5 py-6 md:px-10">{children}</div>
-      </main>
+      <main id="workspace">{children}</main>
+
+      <div className="jarvis-backdrop" hidden={!open || id === 'overview'} onClick={() => setOpen(false)} />
+      {id !== 'overview' && <JarvisPanel mode="drawer" context={context} />}
     </div>
   );
 }
 
 function Logo() {
-  return (
-    // The current dashboard lives at "/" with its own root layout, so this is a full page load.
-    // eslint-disable-next-line @next/next/no-html-link-for-pages
-    <a href="/" aria-label="coLift Overview">
-      <Image src="/brand/colift-logo-dark.png" alt="coLift" width={80} height={22} className="dark:hidden" unoptimized />
-      <Image src="/brand/colift-logo-white.png" alt="coLift" width={80} height={22} className="hidden dark:block" unoptimized />
-    </a>
-  );
+  const theme = useTheme();
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/brand/colift-logo-${theme === 'dark' ? 'white' : 'dark'}.png`} alt="coLift" className="brand-logo" width={80} height={22} />;
 }

@@ -21,7 +21,7 @@ npm run dev
 
 Then open http://localhost:4173.
 
-`/` is the current dashboard. The new React, TypeScript and Tailwind structure is at routes such as `/memory` and `/agents/seo`.
+The app is React, TypeScript and Tailwind on the Next.js App Router. `/` is the workspace overview; each module has its own route, such as `/memory` or `/agents/seo`. Old hash links such as `/#seo` forward to them.
 
 ## Documentation
 

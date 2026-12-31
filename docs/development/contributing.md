@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4173 for the current dashboard, or http://localhost:4173/memory for the new shell.
+Open http://localhost:4173.
 
 ## Ownership
 

@@ -1,6 +1,4 @@
-import { CodeScreen, manifest } from '@/domains/agents/code';
-
-export const metadata = { title: manifest.title };
+import { CodeScreen } from '@/domains/agents/code';
 
 export default function Page() {
   return <CodeScreen />;

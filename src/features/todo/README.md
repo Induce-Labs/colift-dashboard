@@ -4,7 +4,7 @@ The To-Do feature. Keep it small.
 
 - **Route:** `/todo`
 - **Public interface:** `index.ts`
-- **Current code:** Nothing exists yet beyond a placeholder page.
+- **Current state:** `components/` shows the same "coming soon" card as before.
 
-Add `components/`, `hooks/`, `services/`, `api/`, `types/`, `utils/` or `tests/` as you need them. Do not create empty ones.
+Add `hooks/`, `services/`, `api/`, `types/`, `utils/` or `tests/` as you need them. Do not create empty ones.
 Read `docs/development/domain-development-guide.md` first.

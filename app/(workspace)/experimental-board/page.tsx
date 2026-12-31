@@ -1,7 +1,5 @@
-import { ExperimentalBoardScreen, manifest } from '@/domains/experimental-board';
-
-export const metadata = { title: manifest.title };
+import { Board } from './Board';
 
 export default function Page() {
-  return <ExperimentalBoardScreen />;
+  return <Board />;
 }

@@ -1,6 +1,6 @@
 # Colift restructuring plan (for approval)
 
-> Superseded: a React and Tailwind redesign was approved instead of "wrap now, port later". See [overview.md](overview.md). The audit still applies.
+> Superseded: the dashboard has since been ported to React. See [overview.md](overview.md). The audit below records the earlier code.
 
 Audited `origin/main` at `3c123d3` on 31 December 2026. No source file has been moved or changed. The live site returned 200 at the time of the audit.
 

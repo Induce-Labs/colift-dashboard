@@ -1,6 +1,4 @@
-import { CalendarScreen, manifest } from '@/features/calendar';
-
-export const metadata = { title: manifest.title };
+import { CalendarScreen } from '@/features/calendar';
 
 export default function Page() {
   return <CalendarScreen />;

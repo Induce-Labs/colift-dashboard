@@ -3,7 +3,7 @@ import type { ModuleManifest } from '@/shared/types/domain';
 export const manifest: ModuleManifest = {
   id: 'memory',
   title: 'Memory',
-  description: 'Product, customer and source context, powered by Contexo.',
+  description: 'Keep product information, customer context, and source material in one place.',
   href: '/memory',
   sections: [
     { id: 'company-knowledge', title: 'Company Knowledge' },

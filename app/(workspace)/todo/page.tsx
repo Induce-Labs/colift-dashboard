@@ -1,6 +1,4 @@
-import { TodoScreen, manifest } from '@/features/todo';
-
-export const metadata = { title: manifest.title };
+import { TodoScreen } from '@/features/todo';
 
 export default function Page() {
   return <TodoScreen />;

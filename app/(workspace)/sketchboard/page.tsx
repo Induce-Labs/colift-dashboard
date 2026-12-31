@@ -1,6 +1,4 @@
-import { SketchboardScreen, manifest } from '@/domains/sketchboard';
-
-export const metadata = { title: manifest.title };
+import { SketchboardScreen } from '@/domains/sketchboard';
 
 export default function Page() {
   return <SketchboardScreen />;

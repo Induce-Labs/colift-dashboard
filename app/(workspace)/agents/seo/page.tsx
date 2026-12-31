@@ -1,6 +1,4 @@
-import { SeoScreen, manifest } from '@/domains/agents/seo';
-
-export const metadata = { title: manifest.title };
+import { SeoScreen } from '@/domains/agents/seo';
 
 export default function Page() {
   return <SeoScreen />;

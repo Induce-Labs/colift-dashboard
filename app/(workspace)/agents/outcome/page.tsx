@@ -1,6 +1,4 @@
-import { OutcomeScreen, manifest } from '@/domains/agents/outcome';
-
-export const metadata = { title: manifest.title };
+import { OutcomeScreen } from '@/domains/agents/outcome';
 
 export default function Page() {
   return <OutcomeScreen />;

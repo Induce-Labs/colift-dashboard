@@ -1,6 +1,4 @@
-import { AnalyticsScreen, manifest } from '@/features/analytics';
-
-export const metadata = { title: manifest.title };
+import { AnalyticsScreen } from '@/features/analytics';
 
 export default function Page() {
   return <AnalyticsScreen />;

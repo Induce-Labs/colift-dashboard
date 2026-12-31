@@ -1,6 +1,4 @@
-import { AdsScreen, manifest } from '@/domains/agents/ads';
-
-export const metadata = { title: manifest.title };
+import { AdsScreen } from '@/domains/agents/ads';
 
 export default function Page() {
   return <AdsScreen />;

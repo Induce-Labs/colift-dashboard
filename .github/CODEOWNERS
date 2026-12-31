@@ -13,8 +13,6 @@
 # /eslint.config.mjs <platform-team>
 # /netlify.toml <platform-team>
 # /public/ <platform-team>
-# /styles/ <platform-team>
-# /src/legacy/ <platform-team>
 
 # /src/domains/memory/ <memory-owner>
 # /app/(workspace)/memory/ <memory-owner>

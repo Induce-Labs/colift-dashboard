@@ -1,6 +1,4 @@
-import { SocialsScreen, manifest } from '@/domains/agents/socials';
-
-export const metadata = { title: manifest.title };
+import { SocialsScreen } from '@/domains/agents/socials';
 
 export default function Page() {
   return <SocialsScreen />;

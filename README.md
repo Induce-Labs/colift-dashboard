@@ -12,7 +12,7 @@ The product helps teams attract traffic, improve conversions, grow revenue, and 
 
 ## Running locally
 
-Requires Node.js 20.9 or later.
+Requires Node.js 22.
 
 ```
 npm install
@@ -21,4 +21,13 @@ npm run dev
 
 Then open http://localhost:4173.
 
-The app runs on Next.js. The page logic is still plain JavaScript in `public/legacy/`, loaded by `components/LegacyDashboard.jsx`. Styles are in `styles/`.
+`/` is the current dashboard. The new React, TypeScript and Tailwind structure is at routes such as `/memory` and `/agents/seo`.
+
+## Documentation
+
+- [Architecture overview](docs/architecture/overview.md)
+- [Domain boundaries](docs/architecture/domain-boundaries.md)
+- [Authentication](docs/architecture/authentication.md)
+- [Integrations](docs/architecture/integrations.md)
+- [Contributing](docs/development/contributing.md)
+- [Domain development guide](docs/development/domain-development-guide.md)

@@ -1,0 +1,37 @@
+# Code ownership. Replace each <placeholder> with a GitHub handle or team, then remove the leading "#".
+# Lines stay commented until then, because GitHub rejects unknown owners.
+# Later lines override earlier ones.
+
+# * <platform-team>
+# /app/ <platform-team>
+# /src/core/ <platform-team>
+# /src/shared/ <platform-team>
+# /src/integrations/ <platform-team>
+# /.github/ <platform-team>
+# /package.json <platform-team>
+# /package-lock.json <platform-team>
+# /eslint.config.mjs <platform-team>
+# /netlify.toml <platform-team>
+# /public/ <platform-team>
+# /styles/ <platform-team>
+# /src/legacy/ <platform-team>
+
+# /src/domains/memory/ <memory-owner>
+# /app/(workspace)/memory/ <memory-owner>
+# /src/domains/experimental-board/ <experimental-board-owner>
+# /app/(workspace)/experimental-board/ <experimental-board-owner>
+# /src/domains/sketchboard/ <sketchboard-owner>
+# /app/(workspace)/sketchboard/ <sketchboard-owner>
+# /src/domains/agents/socials/ <socials-owner>
+# /app/(workspace)/agents/socials/ <socials-owner>
+# /src/domains/agents/outcome/ <outcome-owner>
+# /app/(workspace)/agents/outcome/ <outcome-owner>
+# /src/domains/agents/outbound/ <outbound-owner>
+# /app/(workspace)/agents/outbound/ <outbound-owner>
+# /src/domains/agents/seo/ <seo-owner>
+# /app/(workspace)/agents/seo/ <seo-owner>
+# /src/domains/agents/code/ <code-owner>
+# /app/(workspace)/agents/code/ <code-owner>
+# /src/domains/agents/ads/ <ads-owner>
+# /app/(workspace)/agents/ads/ <ads-owner>
+# /src/features/ <features-owner>

@@ -1,4 +1,4 @@
-import LegacyDashboard from '../components/LegacyDashboard';
+import LegacyDashboard from '@/legacy/LegacyDashboard';
 
 export default function Page() {
   return <LegacyDashboard />;

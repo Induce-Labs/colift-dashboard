@@ -96,7 +96,7 @@ function seoEsc(v) {
 
 function readSeoState() {
   try {
-    const raw = localStorage.getItem(SEO_STORAGE_KEY);
+    const raw = typeof coliftStorageGet === 'function' ? coliftStorageGet(SEO_STORAGE_KEY) : localStorage.getItem(SEO_STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_SEO_STATE);
     return { ...structuredClone(DEFAULT_SEO_STATE), ...JSON.parse(raw) };
   } catch {
@@ -106,7 +106,12 @@ function readSeoState() {
 
 function writeSeoState(state) {
   try {
-    localStorage.setItem(SEO_STORAGE_KEY, JSON.stringify(state));
+    const raw = JSON.stringify(state);
+    if (typeof coliftStorageSet === 'function') {
+      coliftStorageSet(SEO_STORAGE_KEY, raw);
+    } else {
+      localStorage.setItem(SEO_STORAGE_KEY, raw);
+    }
   } catch {}
 }
 
@@ -1041,7 +1046,7 @@ function renderSeoAgent(root) {
           const name = form.elements.name.value.trim();
           const domain = form.elements.domain.value.trim().replace(/^https?:\/\//, '');
           if (!name || !domain) return;
-          const newProj = { id: 'proj-' + crypto.randomUUID().slice(0, 6), name, domain, country: 'United States', engine: 'Google', crawlCadence: 'Weekly' };
+          const newProj = { id: 'proj-' + coliftUid().slice(0, 6), name, domain, country: 'United States', engine: 'Google', crawlCadence: 'Weekly' };
           state.projects.push(newProj);
           state.activeProjectId = newProj.id;
           state.analyzedDomain = domain;
@@ -1071,7 +1076,7 @@ function renderSeoAgent(root) {
       const kw = e.target.elements.keyword.value.trim();
       if (!kw) return;
       state.trackedKeywords.unshift({
-        id: 'rk-' + crypto.randomUUID().slice(0, 6),
+        id: 'rk-' + coliftUid().slice(0, 6),
         keyword: kw,
         position: 8 + (state.trackedKeywords.length % 12),
         delta: 2,
@@ -1123,7 +1128,7 @@ function renderSeoAgent(root) {
         const item = state.keywordIdeas[Number(btn.dataset.kwTrack)];
         if (!item) return;
         state.trackedKeywords.unshift({
-          id: 'rk-' + crypto.randomUUID().slice(0, 6),
+          id: 'rk-' + coliftUid().slice(0, 6),
           keyword: item.keyword,
           position: 9,
           delta: 3,
@@ -1144,7 +1149,7 @@ function renderSeoAgent(root) {
       const prompt = e.target.elements.prompt.value.trim();
       if (!prompt) return;
       state.aiPrompts.unshift({
-        id: 'ai-' + crypto.randomUUID().slice(0, 6),
+        id: 'ai-' + coliftUid().slice(0, 6),
         prompt,
         chatgpt: 'Cited #2',
         claude: 'Cited #1',
@@ -1179,7 +1184,7 @@ function renderSeoAgent(root) {
       const anchor = e.target.elements.anchor.value.trim();
       if (!sourceDomain || !anchor) return;
       state.backlinks.unshift({
-        id: 'bl-' + crypto.randomUUID().slice(0, 6),
+        id: 'bl-' + coliftUid().slice(0, 6),
         sourceDomain,
         sourcePage: '/article',
         dr: 72,

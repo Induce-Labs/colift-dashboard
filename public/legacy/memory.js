@@ -24,7 +24,7 @@ function escapeHtml(value) {
 
 function readMem(key, fallback) {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = typeof coliftStorageGet === 'function' ? coliftStorageGet(key) : localStorage.getItem(key);
     return raw ? JSON.parse(raw) : structuredClone(fallback);
   } catch {
     return structuredClone(fallback);
@@ -33,7 +33,9 @@ function readMem(key, fallback) {
 
 function writeMem(key, value) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    const raw = JSON.stringify(value);
+    if (typeof coliftStorageSet === 'function') return coliftStorageSet(key, raw);
+    localStorage.setItem(key, raw);
     return true;
   } catch {
     return false;
@@ -738,7 +740,7 @@ function renderCompanyKnowledge(root) {
     const tpl = KNOWLEDGE_TEMPLATES[Number(btn.dataset.ckTpl)];
     if (!tpl) return;
     const item = {
-      id: 'ck-' + crypto.randomUUID().slice(0, 8),
+      id: 'ck-' + coliftUid().slice(0, 8),
       title: tpl.title,
       category: tpl.category,
       source: 'Predefined',
@@ -760,7 +762,7 @@ function renderCompanyKnowledge(root) {
     if (!title || !content) return;
     const tags = form.elements.tags.value.split(',').map(s => s.trim()).filter(Boolean);
     const payload = {
-      id: editingId || 'ck-' + crypto.randomUUID().slice(0, 8),
+      id: editingId || 'ck-' + coliftUid().slice(0, 8),
       title,
       category: form.elements.category.value,
       source: form.elements.source.value,
@@ -932,7 +934,7 @@ function renderContexto(root) {
     const snippet = form.elements.snippet.value.trim();
     if (!title || !snippet) return;
     items.unshift({
-      id: 'ctx-' + crypto.randomUUID().slice(0, 8),
+      id: 'ctx-' + coliftUid().slice(0, 8),
       title,
       collectionId: form.elements.collectionId.value,
       source: form.elements.source.value.trim() || 'Saved',
@@ -1093,7 +1095,7 @@ function renderCollections(root) {
       const snippet = itemForm.elements.snippet.value.trim();
       if (!title || !snippet) return;
       items.unshift({
-        id: 'ctx-' + crypto.randomUUID().slice(0, 8),
+        id: 'ctx-' + coliftUid().slice(0, 8),
         title,
         collectionId: col.id,
         source: itemForm.elements.source.value.trim() || col.name,
@@ -1167,7 +1169,7 @@ function renderCollections(root) {
     if (!name || !description) return;
     const sheets = form.elements.sheets.value.split(',').map(s => s.trim()).filter(Boolean);
     const created = {
-      id: 'col-' + crypto.randomUUID().slice(0, 8),
+      id: 'col-' + coliftUid().slice(0, 8),
       name,
       description,
       color: form.elements.color.value || 'lavender',
@@ -1396,7 +1398,7 @@ function renderBrain(root) {
     const nx = Math.min(660, Math.max(80, Math.round(parent.x + Math.cos(angle) * 125)));
     const ny = Math.min(465, Math.max(55, Math.round(parent.y + Math.sin(angle) * 105)));
     const created = {
-      id: 'n-' + crypto.randomUUID().slice(0, 6),
+      id: 'n-' + coliftUid().slice(0, 6),
       title: 'New insight ' + (graph.nodes.length + 1),
       kind: 'Concept',
       color: nodeColors[graph.nodes.length % (nodeColors.length - 1)],
@@ -1554,7 +1556,7 @@ function renderConnectors(root) {
     const description = form.elements.description.value.trim();
     if (!name || !description) return;
     connectors.unshift({
-      id: 'custom-' + crypto.randomUUID().slice(0, 6),
+      id: 'custom-' + coliftUid().slice(0, 6),
       name,
       category: form.elements.category.value,
       description,
@@ -1821,7 +1823,7 @@ function renderMemoryMcp(root) {
     root.querySelector('[data-mcp-copy-config]').addEventListener('click', () => copyText(clientSnippet(activeClient), 'MCP client config'));
 
     root.querySelector('[data-mcp-rotate]').addEventListener('click', () => {
-      mcp.token = 'clft_mcp_live_' + crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+      mcp.token = 'clft_mcp_live_' + coliftUid().replace(/-/g, '').slice(0, 16);
       writeMem(MEM_KEYS.mcp, mcp);
       noticeText = 'Rotated Memory MCP access token.';
       draw();

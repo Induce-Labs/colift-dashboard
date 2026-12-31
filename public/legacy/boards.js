@@ -1,18 +1,57 @@
+const __coliftMemoryStore = new Map();
+
+function coliftUid() {
+  try {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      const buf = new Uint8Array(16);
+      crypto.getRandomValues(buf);
+      buf[6] = (buf[6] & 0x0f) | 0x40;
+      buf[8] = (buf[8] & 0x3f) | 0x80;
+      const hex = Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
+      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
+  } catch {}
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = (Math.random() * 16) | 0;
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
+function coliftStorageGet(key) {
+  try {
+    const v = localStorage.getItem(key);
+    if (v !== null) return v;
+  } catch {}
+  return __coliftMemoryStore.has(key) ? __coliftMemoryStore.get(key) : null;
+}
+
+function coliftStorageSet(key, value) {
+  __coliftMemoryStore.set(key, value);
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function readBoardData(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    const raw = coliftStorageGet(key);
+    return raw !== null ? (JSON.parse(raw) ?? fallback) : fallback;
   } catch {
     return fallback;
   }
 }
 
 function saveBoardData(key, value, notice, message) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    notice.textContent = message;
-  } catch {
-    notice.textContent = 'Browser storage is unavailable or full. This change is only available on this screen.';
-  }
+  const ok = coliftStorageSet(key, JSON.stringify(value));
+  notice.textContent = ok
+    ? message
+    : 'Browser storage is unavailable or full. This change is only available on this screen.';
 }
 
 function renderExperimentalBoard(root) {
@@ -177,7 +216,7 @@ function renderExperimentalBoard(root) {
       event.preventDefault();
       const title = form.elements.title.value.trim();
       if (!title) return;
-      const card = {id: crypto.randomUUID(), title, body: form.elements.body.value.trim(), kind: 'Idea', x: 28 + (board.cards.length % 3) * 220, y: 272 + (board.cards.length % 4) * 20};
+      const card = {id: coliftUid(), title, body: form.elements.body.value.trim(), kind: 'Idea', x: 28 + (board.cards.length % 3) * 220, y: 272 + (board.cards.length % 4) * 20};
       board.cards.push(card);
       addCard(card);
       stopConnecting();
@@ -318,7 +357,7 @@ function renderSketchBoard(root) {
     event.preventDefault();
     const prompt = form.elements.prompt.value.trim();
     if (!prompt) return;
-    const id = editingId ?? crypto.randomUUID();
+    const id = editingId ?? coliftUid();
     const draft = {id, prompt, kind: form.elements.kind.value, image: reference};
     const index = drafts.findIndex(item => item.id === id);
     if (index === -1) drafts.unshift(draft);

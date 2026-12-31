@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { shellMarkup } from './shell-markup';
 
 // Order matters: dashboard.js calls functions defined by the others.
-const SCRIPTS = ['boards', 'workflows', 'memory', 'seo', 'dashboard'];
+const SCRIPTS = ['boards', 'workflows', 'memory', 'seo', 'experimental-data', 'experimental', 'dashboard'];
 const shell = { __html: shellMarkup };
 
 export default function LegacyDashboard() {

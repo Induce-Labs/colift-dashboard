@@ -234,7 +234,8 @@ function drawMountains(canvas) {
 }
 
 function renderWorkspace() {
-  const route = routes.find(([id]) => location.hash === '#' + id) ?? overview;
+  const activeHash = window.__coliftRouteHash || location.hash;
+  const route = routes.find(([id]) => activeHash === '#' + id) ?? overview;
   const [id, label, _icon, description] = route;
   activeRouteId = id;
 
@@ -246,7 +247,7 @@ function renderWorkspace() {
   setJarvisDrawerOpen(false);
 
   navigation.querySelectorAll('.nav-link').forEach(anchor => {
-    if (anchor.hash === '#' + id) anchor.setAttribute('aria-current', 'page');
+    if (anchor.getAttribute('href') === '#' + id) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
   });
   if (agents.includes(route)) navigation.querySelector('details').open = true;
@@ -263,7 +264,7 @@ function renderWorkspace() {
     seo: renderSeoAgent,
     calendar: renderCalendar,
     code: renderCodeAgent,
-    'experimental-board': renderExperimentalBoard,
+    'experimental-board': typeof renderExperimentalLayer === 'function' ? renderExperimentalLayer : renderExperimentalBoard,
     'sketch-board': renderSketchBoard,
   }[id];
 

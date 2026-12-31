@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Turns the Next.js build into a working site; without it .next is served as plain files.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

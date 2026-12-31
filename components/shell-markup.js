@@ -1,35 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="coLift growth workspace dashboard for campaigns, experiments, roadmap planning, and AI workspace assistance.">
-<title>coLift Dashboard</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M8 16a8 8 0 0 1 16 0' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10 23l6-5.5 6 5.5' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="boards.css">
-<script src="boards.js" defer></script>
-<link rel="stylesheet" href="workflows.css">
-<script src="workflows.js" defer></script>
-<link rel="stylesheet" href="memory.css">
-<script src="memory.js" defer></script>
-<link rel="stylesheet" href="seo.css">
-<link rel="stylesheet" href="experimental.css">
-<link rel="stylesheet" href="dark.css">
-<script src="theme.js"></script>
-<script src="seo.js" defer></script>
-<script src="experimental-data.js" defer></script>
-<script src="experimental.js" defer></script>
-<script src="dashboard.js" defer></script>
-</head>
-<body class="colift-dashboard valley-dashboard">
+// Static page shell. The scripts in public/legacy fill it in and update it.
+export const shellMarkup = `
 <div class="layout" id="app-layout">
   <header class="mobile-topbar" aria-label="Mobile navigation">
     <a class="mobile-brand" href="#overview" aria-label="coLift Overview">
-      <img src="public/brand/colift-logo-dark.png" alt="coLift" class="brand-logo" width="80" height="22">
+      <img src="/brand/colift-logo-dark.png" alt="coLift" class="brand-logo" width="80" height="22">
     </a>
     <div class="mobile-topbar-actions">
       <button type="button" id="mobile-jarvis-btn" class="pill-btn pill-btn-dark" aria-controls="jarvis-panel" aria-expanded="false">
@@ -47,7 +21,7 @@
   <aside class="sidebar" id="sidebar-nav">
     <div class="sidebar-top">
       <a class="brand" href="#overview" aria-label="coLift Overview">
-        <img src="public/brand/colift-logo-dark.png" alt="coLift" class="brand-logo" width="80" height="22">
+        <img src="/brand/colift-logo-dark.png" alt="coLift" class="brand-logo" width="80" height="22">
       </a>
       <button type="button" class="icon-button theme-toggle" data-theme-toggle aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/></svg><svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg></button>
       <button type="button" class="icon-button sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
@@ -104,5 +78,4 @@
     <p class="preview-note">Local preview · AI connection pending</p>
   </aside>
 </div>
-</body>
-</html>
+`;

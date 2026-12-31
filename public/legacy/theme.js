@@ -1,4 +1,5 @@
 // Loaded in <head> without defer so the theme is set before first paint.
+// It must not edit the page body until React has hydrated it.
 (() => {
   const KEY = 'colift-theme';
   const root = document.documentElement;
@@ -13,7 +14,10 @@
     }
   }
 
+  let ready = false;
+
   function syncControls() {
+    if (!ready) return;
     const dark = root.dataset.theme === 'dark';
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
       const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
@@ -22,7 +26,7 @@
     });
     // "logo-dark" is the dark-ink artwork used on light backgrounds.
     document.querySelectorAll('.brand-logo').forEach(logo => {
-      logo.src = `public/brand/colift-logo-${dark ? 'white' : 'dark'}.png`;
+      logo.src = `/brand/colift-logo-${dark ? 'white' : 'dark'}.png`;
     });
   }
 
@@ -34,19 +38,21 @@
 
   apply(stored() ?? (system.matches ? 'dark' : 'light'));
 
-  document.addEventListener('DOMContentLoaded', () => {
+  // Sent by LegacyDashboard once the page shell is hydrated.
+  window.addEventListener('coliftready', () => {
+    ready = true;
     syncControls();
-    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-      button.addEventListener('click', () => {
-        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        try {
-          localStorage.setItem(KEY, next);
-        } catch {
-          // Storage can be unavailable; the choice then lasts until reload.
-        }
-        apply(next);
-      });
-    });
+  });
+
+  document.addEventListener('click', event => {
+    if (!event.target.closest('[data-theme-toggle]')) return;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem(KEY, next);
+    } catch {
+      // Storage can be unavailable; the choice then lasts until reload.
+    }
+    apply(next);
   });
 
   // Follow the OS setting until the user picks a theme.

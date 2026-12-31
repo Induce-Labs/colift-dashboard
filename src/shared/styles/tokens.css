@@ -1,0 +1,35 @@
+/*
+ * Design tokens. Values match styles/style.css and styles/dark.css, which the
+ * current dashboard still uses. Change both until that dashboard is migrated.
+ */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface-subtle: #fafafb;
+  --surface-hover: #f8f8f9;
+  --surface-active: #f4f4f5;
+  --ink: #111111;
+  --ink-secondary: #3f3f46;
+  --ink-nav: #52525b;
+  --muted: #71717a;
+  --line: #eaeaea;
+  --line-control: #e4e4e7;
+  --status-green: #16a34a;
+  --status-red: #ef4444;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f0f11;
+  --surface-subtle: #17171a;
+  --surface-hover: #1c1c20;
+  --surface-active: #26262b;
+  --ink: #f4f4f5;
+  --ink-secondary: #d4d4d8;
+  --ink-nav: #b4b4bd;
+  --muted: #9d9da7;
+  --line: #2a2a30;
+  --line-control: #36363d;
+  --status-green: #22c55e;
+  --status-red: #f87171;
+}

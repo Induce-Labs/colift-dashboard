@@ -6,15 +6,37 @@ import { MCP_TOOL_DEFS } from '../constants/data';
 import { clientSnippet, maskedToken, runLocalTool } from '../services/mcp';
 import { getMcp, KEYS } from '../services/store';
 import type { McpConfig } from '../types';
+import { PageHeader } from './LibraryParts';
 import { formValues } from './parts';
 
 const CLIENTS = [['claude', 'Claude Desktop'], ['cursor', 'Cursor'], ['windsurf', 'Windsurf'], ['json', 'Manifest']] as const;
+const GUIDES = [
+  {
+    name: 'ChatGPT',
+    steps: [
+      'Open Plugins and choose Add → Add custom MCP server. Enable developer mode if the option is hidden.',
+      'Name it coLift Memory, paste the server URL, and select OAuth. Use ChatGPT’s published identity if asked.',
+      'Connect, sign in to coLift, and approve read access.',
+    ],
+    help: 'https://developers.openai.com/plugins/deploy/connect-chatgpt',
+  },
+  {
+    name: 'Claude',
+    steps: [
+      'Open Customize → Connectors, then choose Add → Custom → Web.',
+      'Name it coLift Memory, paste the server URL, and choose OAuth with Claude’s published identity (CIMD).',
+      'Add the connector, sign in to coLift, and approve read access.',
+    ],
+    help: 'https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp',
+  },
+];
 const DEFAULT_TOOL = 'memory.get_company_knowledge';
 
 export function MemoryMcp() {
   const [mcp, setMcp] = useState(getMcp);
   const [client, setClient] = useState('claude');
   const [notice, setNotice] = useState('');
+  const [copied, setCopied] = useState('');
   // The tester starts over whenever the server settings change.
   const [revision, setRevision] = useState(0);
   const enabled = Object.values(mcp.tools).filter(Boolean).length;
@@ -30,8 +52,39 @@ export function MemoryMcp() {
     setNotice(`Copied ${label} to clipboard.`);
   };
 
+  const copyGuide = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(`${label} copied.`);
+    } catch {
+      setCopied('Clipboard unavailable. You can select and copy the text on this page.');
+    }
+  };
+
   return (
-    <>
+    <div className="cx-page">
+      <PageHeader title="Memory MCP" description="Connect ChatGPT or Claude to read your saved coLift Collections." />
+      <section className="cx-server" aria-label="MCP server">
+        <h2>Server URL</h2>
+        <div>
+          <code>{mcp.endpoint}</code>
+          <button type="button" onClick={() => void copyGuide(mcp.endpoint, 'Server URL')}>Copy URL</button>
+        </div>
+        <p role="status">{copied}</p>
+      </section>
+      <div className="cx-guides">
+        {GUIDES.map(({ name, steps, help }) => (
+          <section key={name} className="cx-connection">
+            <h2>{name}</h2>
+            <ol>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
+            <div className="cx-guide-foot">
+              <button type="button" className="cx-pill" onClick={() => void copyGuide([`Connect coLift to ${name}`, `Server URL: ${mcp.endpoint}`, ...steps.map((step, index) => `${index + 1}. ${step}`)].join('\n'), `${name} instructions`)}>Copy instructions</button>
+              <a href={help} target="_blank" rel="noreferrer">{name} setup help</a>
+            </div>
+          </section>
+        ))}
+      </div>
+      <p className="cx-hint">After connecting, ask “What have I saved in coLift?”</p>
       <p className="mem-notice" role="status">{notice || `Memory MCP exposes ${enabled} enabled memory tools over SSE.`}</p>
       <div className="mcp-layout">
         <section className="mcp-card">
@@ -126,7 +179,7 @@ export function MemoryMcp() {
           <Tester key={revision} mcp={mcp} />
         </section>
       </div>
-    </>
+    </div>
   );
 }
 

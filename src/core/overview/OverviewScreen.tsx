@@ -27,7 +27,7 @@ const agents = [
 
 export function OverviewScreen() {
   return (
-    <WorkspacePage title="Overview" description="Your growth workspace at a glance." memory board={false} jarvisButton={false}>
+    <WorkspacePage title="Overview" description="Your growth workspace at a glance." board={false} jarvisButton={false}>
       <Overview />
     </WorkspacePage>
   );

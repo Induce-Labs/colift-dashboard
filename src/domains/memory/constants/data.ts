@@ -1,5 +1,5 @@
 // Sample data shown until the visitor saves their own. Replaced by Contexo later.
-import type { BrainGraph, Collection, Connector, Knowledge, KnowledgeTemplate, McpConfig, McpTool, SavedItem } from '../types';
+import type { BrainGraph, Collection, Connector, Knowledge, KnowledgeTemplate, McpConfig, McpTool, NotionChoice, SavedItem } from '../types';
 
 export const DEFAULT_COMPANY_KNOWLEDGE: Knowledge[] = [
   {
@@ -156,6 +156,11 @@ export const DEFAULT_CONTEXTO_ITEMS: SavedItem[] = [
     snippet: '18 customer discovery transcripts, funnel drop-off screenshots, and prioritized landing page hypotheses.',
     savedAt: '5h ago',
     pinned: true,
+    files: [
+      { id: 'ctx-2-1', title: 'Customer discovery transcripts.pdf', collectionId: 'other-formats', source: 'Google Drive', url: '', snippet: '18 customer discovery interviews about onboarding, pricing and switching from existing tools.', savedAt: '5h ago', pinned: false },
+      { id: 'ctx-2-2', title: 'Landing page hypotheses.docx', collectionId: 'other-formats', source: 'Google Drive', url: '', snippet: 'Prioritized landing page hypotheses with the expected impact and effort of each test.', savedAt: '5h ago', pinned: false },
+      { id: 'ctx-2-3', title: 'Funnel drop-off.png', collectionId: 'images-screenshots', source: 'Google Drive', url: '', snippet: 'Screenshot of funnel drop-off between the homepage, signup and first session.', savedAt: '5h ago', pinned: false },
+    ],
   },
   {
     id: 'ctx-3',
@@ -196,6 +201,10 @@ export const DEFAULT_CONTEXTO_ITEMS: SavedItem[] = [
     snippet: 'Synced Notion database with feature release briefs, positioning angles, and approved customer quotes.',
     savedAt: '3 days ago',
     pinned: false,
+    files: [
+      { id: 'ctx-6-1', title: 'Feature release briefs', collectionId: 'texts', source: 'Notion', url: '', snippet: 'One brief per release: what changed, who it is for and how we describe it.', savedAt: '3 days ago', pinned: false },
+      { id: 'ctx-6-2', title: 'Approved customer quotes', collectionId: 'texts', source: 'Notion', url: '', snippet: 'Customer quotes cleared for use on the website, in decks and in outbound messages.', savedAt: '3 days ago', pinned: false },
+    ],
   },
   {
     id: 'ctx-7',
@@ -242,18 +251,6 @@ export const DEFAULT_BRAIN_GRAPH: BrainGraph = {
 
 export const DEFAULT_CONNECTORS: Connector[] = [
   {
-    id: 'telegram',
-    name: 'Telegram',
-    category: 'Messaging',
-    description: 'Forward messages, links, voice notes, and channel highlights directly into Added Items via your private bot.',
-    connected: true,
-    syncMode: 'Real-time',
-    targetCollection: 'links',
-    indexBrain: true,
-    lastSync: 'Synced 6m ago',
-    itemCount: 18,
-  },
-  {
     id: 'google-drive',
     name: 'Google Drive',
     category: 'Knowledge & Docs',
@@ -276,6 +273,18 @@ export const DEFAULT_CONNECTORS: Connector[] = [
     indexBrain: true,
     lastSync: 'Synced 1h ago',
     itemCount: 31,
+  },
+  {
+    id: 'telegram',
+    name: 'Telegram',
+    category: 'Messaging',
+    description: 'Forward messages, links, voice notes, and channel highlights directly into Added Items via your private bot.',
+    connected: true,
+    syncMode: 'Real-time',
+    targetCollection: 'links',
+    indexBrain: true,
+    lastSync: 'Synced 6m ago',
+    itemCount: 18,
   },
   {
     id: 'slack',
@@ -384,6 +393,21 @@ export const MCP_TOOL_DEFS: McpTool[] = [
   { id: 'memory.query_brain_graph', scope: 'Read', description: 'Traverse Brain mind map nodes, notes, and semantic connections.' },
   { id: 'memory.save_item', scope: 'Write', description: 'Save new web clips, highlights, or notes into Added Items & Collections.' },
   { id: 'memory.sync_connector', scope: 'Action', description: 'Trigger an on-demand sync for Telegram, Google Drive, or Notion.' },
+];
+
+/** Stand-ins for what Google Drive and Notion would list, until they are really connected. */
+export const SAMPLE_DRIVE_FILES = ['Q1 launch plan.docx', 'Customer interviews', 'Pricing research.xlsx', 'Brand guidelines.pdf'];
+export const SAMPLE_NOTION_PAGES: NotionChoice[] = [
+  { id: 'np-wiki', title: 'Product wiki', type: 'page', imported: true, children: [
+    { id: 'np-positioning', title: 'Positioning', type: 'page', imported: true },
+    { id: 'np-releases', title: 'Release notes', type: 'page' },
+  ] },
+  { id: 'np-playbook', title: 'Sales playbook', type: 'page', children: [
+    { id: 'np-objections', title: 'Objection handling', type: 'page' },
+    { id: 'np-discovery', title: 'Discovery call script', type: 'page' },
+  ] },
+  { id: 'np-crm', title: 'Customer database', type: 'database' },
+  { id: 'np-quotes', title: 'Approved customer quotes', type: 'page', imported: true },
 ];
 
 export const CONNECTOR_SVGS: Record<string, string> = {

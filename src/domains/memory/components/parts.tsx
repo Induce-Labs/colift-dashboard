@@ -19,13 +19,6 @@ export function Chips({ label, options, active, onPick }: { label: string; optio
   );
 }
 
-export function FolderGlyph({ glyph }: { glyph: string }) {
-  if (glyph !== 'img') return <>{glyph || '✦'}</>;
-  return (
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.8" /><circle cx="6" cy="6.5" r="1" /><path d="m13.5 10.5-3-3-4.5 4.5" /></svg>
-  );
-}
-
 /** Trimmed string values of a form's named fields. */
 export function formValues(form: HTMLFormElement): (name: string) => string {
   const data = new FormData(form);

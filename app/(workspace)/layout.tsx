@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { AppShell } from '@/core/navigation/AppShell';
 import { themeScript } from '@/core/theme/theme';
 import '@/shared/styles/globals.css';
 import '@/shared/styles/dashboard/style.css';
@@ -10,6 +9,7 @@ import '@/shared/styles/dashboard/memory.css';
 import '@/shared/styles/dashboard/seo.css';
 import '@/shared/styles/dashboard/experimental.css';
 import '@/shared/styles/dashboard/dark.css';
+import { Shell } from './Shell';
 
 export const metadata: Metadata = {
   title: 'coLift Dashboard',
@@ -30,7 +30,7 @@ export default function WorkspaceLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="colift-dashboard valley-dashboard">
-        <AppShell>{children}</AppShell>
+        <Shell>{children}</Shell>
       </body>
     </html>
   );

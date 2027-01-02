@@ -2,24 +2,31 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavIcon } from '@/shared/components/NavIcon';
 import { cn } from '@/shared/lib/cn';
 import { AssistantProvider, useAssistant } from '../assistant/AssistantProvider';
 import { JarvisPanel } from '../assistant/JarvisPanel';
 import { ThemeToggle } from '../theme/ThemeToggle';
-import { useTheme, useThemeSync } from '../theme/useTheme';
+import { useThemeSync } from '../theme/useTheme';
+import { GlideNav } from './GlideNav';
+import { chooseMemoryMenu, MemoryMenu } from './MemoryMenu';
+import { NavPreview, useNavPreview, type PagePreviews } from './NavPreview';
 import { agentPages, hashRoutes, memoryPages, routeId, workspacePages } from './routes';
 
-export function AppShell({ children }: { children: ReactNode }) {
+const inMemory = (id: string) => id === 'memory' || memoryPages.some(([page]) => page === id);
+
+interface Props { previews: PagePreviews; children: ReactNode }
+
+export function AppShell({ previews, children }: Props) {
   return (
     <AssistantProvider>
-      <Shell>{children}</Shell>
+      <Shell previews={previews}>{children}</Shell>
     </AssistantProvider>
   );
 }
 
-function Shell({ children }: { children: ReactNode }) {
+function Shell({ previews, children }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const id = routeId(pathname);
@@ -27,6 +34,7 @@ function Shell({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [agentsOpen, setAgentsOpen] = useState(true);
   const [shownPath, setShownPath] = useState(pathname);
+  const { preview, show, hold, hide } = useNavPreview(previews);
   useThemeSync();
 
   // Close overlays when the page changes.
@@ -36,6 +44,13 @@ function Shell({ children }: { children: ReactNode }) {
     if (agentPages.some(([agent]) => agent === id)) setAgentsOpen(true);
   }
   useEffect(() => setOpen(false), [pathname, setOpen]);
+
+  // Leaving Memory forgets whether its dropdown was opened or closed by hand. A reload keeps it.
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current !== pathname && !inMemory(routeId(pathname))) chooseMemoryMenu(null);
+    lastPath.current = pathname;
+  }, [pathname]);
 
   useEffect(() => {
     const forward = () => {
@@ -65,7 +80,7 @@ function Shell({ children }: { children: ReactNode }) {
   };
 
   const link = (page: string, label: string) => (
-    <Link key={page} className="nav-link" href={hashRoutes[page] ?? '/'} aria-current={page === id ? 'page' : undefined} onClick={() => setSidebarOpen(false)}>
+    <Link key={page} className="nav-link" href={hashRoutes[page] ?? '/'} aria-current={page === id ? 'page' : undefined} onClick={() => { setSidebarOpen(false); chooseMemoryMenu(inMemory(page) ? true : null); }}>
       <span className="nav-icon" aria-hidden="true"><NavIcon id={page} /></span>
       <span>{label}</span>
     </Link>
@@ -98,22 +113,19 @@ function Shell({ children }: { children: ReactNode }) {
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
           </button>
         </div>
-        <nav id="navigation" aria-label="Workspace navigation">
+        <GlideNav onPeek={show} onSlide={hold} onLeave={hide}>
           <p className="nav-heading">Workspace</p>
-          <div className="memory-group">
-            {link('memory', 'Memory')}
-            <div className="memory-links" role="group" aria-label="Memory pages">
-              {link('overview', 'Overview')}
-              {memoryPages.map(([page, label]) => link(page, label))}
-            </div>
-          </div>
+          {link('overview', 'Overview')}
+          <MemoryMenu onHub={id === 'memory'} inside={inMemory(id)}>
+            {memoryPages.map(([page, label]) => link(page, label))}
+          </MemoryMenu>
           {workspacePages.map(([page, label]) => link(page, label))}
           <details open={agentsOpen} onToggle={(event) => setAgentsOpen(event.currentTarget.open)}>
             <summary>Agents</summary>
             <div className="agent-links">{agentPages.map(([page, label]) => link(page, label))}</div>
           </details>
           <div className="analytics-link">{link('analytics', 'Analytics')}</div>
-        </nav>
+        </GlideNav>
         <div className="sidebar-footer">
           <button type="button" className="sidebar-pinned-card" onClick={focusJarvis}>
             <span className="valley-goal-thumb" aria-hidden="true" />
@@ -127,6 +139,7 @@ function Shell({ children }: { children: ReactNode }) {
       </aside>
 
       <main id="workspace">{children}</main>
+      <NavPreview preview={preview} />
 
       <div className="jarvis-backdrop" hidden={!open || id === 'overview'} onClick={() => setOpen(false)} />
       {id !== 'overview' && <JarvisPanel mode="drawer" context={context} />}
@@ -134,8 +147,10 @@ function Shell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Both logos are on the page and CSS shows the right one, so switching theme never waits for an image. */
 function Logo() {
-  const theme = useTheme();
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/brand/colift-logo-${theme === 'dark' ? 'white' : 'dark'}.png`} alt="coLift" className="brand-logo" width={80} height={22} />;
+  return ['dark', 'white'].map((ink) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img key={ink} src={`/brand/colift-logo-${ink}.png`} alt="coLift" className={`brand-logo brand-logo--${ink}`} width={80} height={22} />
+  ));
 }

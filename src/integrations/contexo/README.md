@@ -9,6 +9,10 @@ Memory is powered by Contexo, a separate repository with its own backend, databa
 3. The routes in `app/api/contexo` call Contexo's REST API as that person. Contexo enforces what they can see.
 4. ChatGPT and Claude connect to Contexo's MCP server directly. Memory MCP only changes what they may read.
 
+Signing out revokes the refresh token at Contexo and deletes the cookie even if that fails. An access token already issued stays valid until it expires.
+
+Contexo accepts this app's token only on the routes `client.ts` calls. A new call needs adding to `APP_ROUTES` in Contexo.
+
 A save without a Collection goes into `General`, because AI apps only see items that are in a Collection.
 
 Added Items, Collections and Memory MCP use Contexo when it is configured. Without settings they keep the sample data, and the other Memory pages always do.

@@ -43,6 +43,26 @@ async function token(config: ContexoConfig, grant: Record<string, string>, previ
 export const exchangeCode = (config: ContexoConfig, code: string, verifier: string) =>
   token(config, { grant_type: 'authorization_code', code, code_verifier: verifier, redirect_uri: redirectUri(config) });
 
+/**
+ * Ends a session at Contexo. False when Contexo did not confirm it. Access tokens already issued
+ * cannot be withdrawn; they run out on their own.
+ */
+export async function revokeRefreshToken(config: ContexoConfig, refreshToken: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${config.authUrl}/oauth2/revoke`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ token: refreshToken, token_type_hint: 'refresh_token', client_id: config.clientId, client_secret: config.clientSecret }),
+      cache: 'no-store',
+      // Signing out must not hang on an unreachable server.
+      signal: AbortSignal.timeout(5000),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
 // A refresh token works once, so requests that expire together must share one refresh.
 const refreshing = new Map<string, Promise<Tokens>>();
 

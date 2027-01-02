@@ -10,21 +10,21 @@ interface Props {
   title: string;
   /** Leave out when the page renders its own header. */
   description?: string;
-  /** Shows the "Memory" crumb. */
-  memory?: boolean;
+  /** The page this one sits under, shown as a crumb. */
+  parent?: { title: string; href: string };
   /** Feature pages get the wider board layout. */
   board?: boolean;
   jarvisButton?: boolean;
   children: ReactNode;
 }
 
-export function WorkspacePage({ title, description, memory, board = true, jarvisButton = true, children }: Props) {
+export function WorkspacePage({ title, description, parent, board = true, jarvisButton = true, children }: Props) {
   const { open, setOpen } = useAssistant();
   return (
     <div className={board ? 'workspace-shell board-content' : 'workspace-shell'}>
       <div className="utility-strip">
         <div className="breadcrumb">
-          Workspace <span aria-hidden="true">/</span> {memory && (<><Link href="/memory">Memory</Link> <span aria-hidden="true">/</span></>)} <strong>{title}</strong>
+          Workspace <span aria-hidden="true">/</span> {parent && (<><Link href={parent.href}>{parent.title}</Link> <span aria-hidden="true">/</span></>)} <strong>{title}</strong>
         </div>
         <div className="utility-pills">
           {jarvisButton && (

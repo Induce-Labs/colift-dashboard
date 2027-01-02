@@ -2,7 +2,7 @@
 
 The SEO agent: dashboard, workflows and integrations.
 
-- **Route:** `/agents/seo`
+- **Route:** `/agents/seo` (the dashboard), with a page per tool under it
 - **Public interface:** `index.ts`
 - **Styles:** `src/shared/styles/dashboard/seo.css`
 

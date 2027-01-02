@@ -1,19 +1,19 @@
 import { useRef, useState, type PointerEvent, type ReactNode, type TransitionEvent } from 'react';
 
 /** The sidebar's links, with one highlight that glides to the link under the pointer. It fades in where the pointer arrives. */
-/** The link at an element; the arrow beside Memory counts as Memory. */
-const linkAt = (element: Element | null) => element?.closest<HTMLElement>('.nav-link') ?? element?.closest('.memory-row')?.querySelector<HTMLElement>('.nav-link');
+/** The link at an element; the arrow beside a dropdown's page counts as that page. */
+const linkAt = (element: Element | null) => element?.closest<HTMLElement>('.nav-link') ?? element?.closest('.nav-menu-row')?.querySelector<HTMLElement>('.nav-link');
 
 interface Props {
   /** The pointer moves on a link. "picked" is true from clicking a link until the pointer leaves the sidebar. */
   onPeek: (link: HTMLElement, picked: boolean) => void;
-  /** The links start moving, so the one under the pointer is about to change. */
-  onSlide: () => void;
+  /** The pointer is between links, or the links start moving under it. */
+  onHold: () => void;
   onLeave: () => void;
   children: ReactNode;
 }
 
-export function GlideNav({ onPeek, onSlide, onLeave, children }: Props) {
+export function GlideNav({ onPeek, onHold, onLeave, children }: Props) {
   const [hover, setHover] = useState({ top: 0, left: 0, width: 0, height: 0, shown: false, gliding: false });
   const leave = () => setHover((now) => ({ ...now, shown: false }));
   const follow = (target: EventTarget) => {
@@ -30,15 +30,16 @@ export function GlideNav({ onPeek, onSlide, onLeave, children }: Props) {
     if (clicked.current && Math.hypot(event.clientX - clicked.current.x, event.clientY - clicked.current.y) < 24) return;
     clicked.current = null;
     const link = linkAt(event.target as Element);
-    if (link && event.pointerType === 'mouse' && !sliding.current) onPeek(link, picked.current);
+    if (!link) onHold();
+    else if (event.pointerType === 'mouse' && !sliding.current) onPeek(link, picked.current);
   };
-  // Links below the Memory dropdown move while it opens and closes. The highlight and preview settle on what ends up under the pointer.
+  // Links below a dropdown move while it opens and closes. The highlight and preview settle on what ends up under the pointer.
   const slide = (event: TransitionEvent<HTMLElement>, moving: boolean) => {
     if (event.propertyName !== 'grid-template-rows') return;
     sliding.current = moving;
-    const link = linkAt(event.currentTarget.querySelector('.nav-link:hover, .memory-row:hover'));
+    const link = linkAt(event.currentTarget.querySelector('.nav-link:hover, .nav-menu-row:hover'));
     if (moving) {
-      onSlide();
+      onHold();
       // The highlight lets go of a link that is about to move.
       if (link && link.offsetTop > (event.target as HTMLElement).offsetTop) leave();
       return;

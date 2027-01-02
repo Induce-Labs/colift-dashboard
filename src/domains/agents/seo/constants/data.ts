@@ -60,12 +60,8 @@ export const DEFAULT_SEO_STATE: SeoState = {
 export const SEO_ICONS: Record<string, string> = {
   dashboard: '<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>',
   'search-console': '<path d="M13.2 8.2a5.2 5.2 0 1 1-1.5-3.7"/><path d="M8.5 8h4.8"/>',
-  'rank-tracking': '<path d="M2.5 11.5 6 8l2.5 2.5L13.5 5"/><path d="M10 5h3.5v3.5"/>',
   'site-audit': '<rect x="3" y="2.5" width="10" height="11" rx="1.5"/><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/>',
-  keywords: '<circle cx="7.2" cy="7.2" r="4.5"/><path d="m10.5 10.5 3 3"/>',
-  'ai-visibility': '<path d="M8 2.2 9.4 5.8 13 7.2 9.4 8.6 8 12.2 6.6 8.6 3 7.2 6.6 5.8Z"/><path d="M12.5 11.5v2M11.5 12.5h2"/>',
   'domain-overview': '<circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5a8 8 0 0 1 0 11M8 2.5a8 8 0 0 0 0 11"/>',
-  backlinks: '<path d="M6.4 9.6 9.6 6.4"/><path d="M4.8 11.2a2.2 2.2 0 0 1 0-3.1l1.4-1.4a2.2 2.2 0 0 1 3.1 0"/><path d="M11.2 4.8a2.2 2.2 0 0 1 0 3.1L9.8 9.3a2.2 2.2 0 0 1-3.1 0"/>',
   settings: '<circle cx="8" cy="8" r="2.2"/><path d="M8 2.2v1.6M8 12.2v1.6M2.2 8h1.6M12.2 8h1.6M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9 11 5M5 11l-1.1 1.1"/>',
   bulb: '<path d="M6 12.5h4M6.5 14h3M8 2.2a4 4 0 0 0-2.2 7.3c.5.4.7 1 .7 1.5h3c0-.5.2-1.1.7-1.5A4 4 0 0 0 8 2.2Z"/>',
   terminal: '<rect x="2.5" y="3" width="11" height="10" rx="1.8"/><path d="m5 6.5 2 1.8L5 10M8.5 10H11"/>',

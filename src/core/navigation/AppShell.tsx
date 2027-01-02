@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavIcon } from '@/shared/components/NavIcon';
 import { cn } from '@/shared/lib/cn';
 import { AssistantProvider, useAssistant } from '../assistant/AssistantProvider';
@@ -10,11 +10,10 @@ import { JarvisPanel } from '../assistant/JarvisPanel';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { useThemeSync } from '../theme/useTheme';
 import { GlideNav } from './GlideNav';
-import { chooseMemoryMenu, MemoryMenu } from './MemoryMenu';
+import { chooseMenu, closePeeked, NavMenu } from './NavMenu';
 import { NavPreview, useNavPreview, type PagePreviews } from './NavPreview';
-import { agentPages, hashRoutes, memoryPages, routeId, workspacePages } from './routes';
-
-const inMemory = (id: string) => id === 'memory' || memoryPages.some(([page]) => page === id);
+import { ScrollPill } from './ScrollPill';
+import { agentPages, hashRoutes, inMenu, memoryPages, menuHeadings, menuIds, menus, routeId, seoPages, workspacePages, type MenuId } from './routes';
 
 interface Props { previews: PagePreviews; children: ReactNode }
 
@@ -41,14 +40,14 @@ function Shell({ previews, children }: Props) {
   if (shownPath !== pathname) {
     setShownPath(pathname);
     setSidebarOpen(false);
-    if (agentPages.some(([agent]) => agent === id)) setAgentsOpen(true);
+    if (pathname.startsWith('/agents/')) setAgentsOpen(true);
   }
   useEffect(() => setOpen(false), [pathname, setOpen]);
 
-  // Leaving Memory forgets whether its dropdown was opened or closed by hand. A reload keeps it.
+  // Leaving Memory or SEO forgets whether its dropdown was opened or closed by hand. A reload keeps it.
   const lastPath = useRef(pathname);
   useEffect(() => {
-    if (lastPath.current !== pathname && !inMemory(routeId(pathname))) chooseMemoryMenu(null);
+    if (lastPath.current !== pathname) for (const menu of menuIds) if (!inMenu(menu, routeId(pathname))) chooseMenu(menu, null);
     lastPath.current = pathname;
   }, [pathname]);
 
@@ -80,13 +79,24 @@ function Shell({ previews, children }: Props) {
   };
 
   const link = (page: string, label: string) => (
-    <Link key={page} className="nav-link" href={hashRoutes[page] ?? '/'} aria-current={page === id ? 'page' : undefined} onClick={() => { setSidebarOpen(false); chooseMemoryMenu(inMemory(page) ? true : null); }}>
+    <Link key={page} className="nav-link" href={hashRoutes[page] ?? '/'} aria-current={page === id ? 'page' : undefined} onClick={() => { setSidebarOpen(false); for (const menu of menuIds) chooseMenu(menu, inMenu(menu, page) ? true : null); }}>
       <span className="nav-icon" aria-hidden="true"><NavIcon id={page} /></span>
       <span>{label}</span>
     </Link>
   );
 
-  const context = [...memoryPages, ...agentPages, ...workspacePages, ['memory', 'Memory'], ['analytics', 'Analytics'], ['overview', 'Overview']].find(([page]) => page === id)?.[1] ?? 'Overview';
+  const dropdown = (menu: MenuId, label: string) => (
+    <NavMenu key={menu} menu={menu} label={label} current={id}>
+      {menus[menu].map(([page, name]) => (
+        <Fragment key={page}>
+          {menuHeadings[page] && <p className="nav-heading">{menuHeadings[page]}</p>}
+          {link(page, name)}
+        </Fragment>
+      ))}
+    </NavMenu>
+  );
+
+  const context = [...memoryPages, ...agentPages, ...seoPages, ...workspacePages, ['memory', 'Memory'], ['analytics', 'Analytics'], ['overview', 'Overview']].find(([page]) => page === id)?.[1] ?? 'Overview';
 
   return (
     <div className="layout" id="app-layout">
@@ -105,7 +115,7 @@ function Shell({ previews, children }: Props) {
 
       <div className="sidebar-backdrop" hidden={!sidebarOpen} onClick={() => setSidebarOpen(false)} />
 
-      <aside className={cn('sidebar', sidebarOpen && 'is-open')} id="sidebar-nav">
+      <aside className={cn('sidebar', sidebarOpen && 'is-open')} id="sidebar-nav" onPointerLeave={closePeeked}>
         <div className="sidebar-top">
           <Link className="brand" href="/" aria-label="coLift Overview"><Logo /></Link>
           <ThemeToggle />
@@ -113,19 +123,18 @@ function Shell({ previews, children }: Props) {
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
           </button>
         </div>
-        <GlideNav onPeek={show} onSlide={hold} onLeave={hide}>
+        <GlideNav onPeek={show} onHold={hold} onLeave={hide}>
           <p className="nav-heading">Workspace</p>
           {link('overview', 'Overview')}
-          <MemoryMenu onHub={id === 'memory'} inside={inMemory(id)}>
-            {memoryPages.map(([page, label]) => link(page, label))}
-          </MemoryMenu>
+          {dropdown('memory', 'Memory')}
           {workspacePages.map(([page, label]) => link(page, label))}
           <details open={agentsOpen} onToggle={(event) => setAgentsOpen(event.currentTarget.open)}>
             <summary>Agents</summary>
-            <div className="agent-links">{agentPages.map(([page, label]) => link(page, label))}</div>
+            <div className="agent-links">{agentPages.map(([page, label]) => (page === 'seo' ? dropdown(page, label) : link(page, label)))}</div>
           </details>
           <div className="analytics-link">{link('analytics', 'Analytics')}</div>
         </GlideNav>
+        <ScrollPill of="navigation" />
         <div className="sidebar-footer">
           <button type="button" className="sidebar-pinned-card" onClick={focusJarvis}>
             <span className="valley-goal-thumb" aria-hidden="true" />
@@ -139,6 +148,7 @@ function Shell({ previews, children }: Props) {
       </aside>
 
       <main id="workspace">{children}</main>
+      <ScrollPill />
       <NavPreview preview={preview} />
 
       <div className="jarvis-backdrop" hidden={!open || id === 'overview'} onClick={() => setOpen(false)} />

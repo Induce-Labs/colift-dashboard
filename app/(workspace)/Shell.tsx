@@ -9,6 +9,11 @@ async function memoryPage(section?: string) {
   return <MemoryScreen section={section} />;
 }
 
+async function seoPage(section?: string) {
+  const { SeoScreen } = await import('@/domains/agents/seo');
+  return <SeoScreen section={section} />;
+}
+
 /** The page behind each sidebar link, as its route renders it. Loaded on the first hover. */
 const previews: PagePreviews = {
   '/': async () => { const { OverviewScreen } = await import('@/core/overview/OverviewScreen'); return <OverviewScreen />; },
@@ -27,7 +32,14 @@ const previews: PagePreviews = {
   '/agents/socials': async () => { const { SocialsScreen } = await import('@/domains/agents/socials'); return <SocialsScreen />; },
   '/agents/outcome': async () => { const { OutcomeScreen } = await import('@/domains/agents/outcome'); return <OutcomeScreen />; },
   '/agents/outbound': async () => { const { OutboundScreen } = await import('@/domains/agents/outbound'); return <OutboundScreen />; },
-  '/agents/seo': async () => { const { SeoScreen } = await import('@/domains/agents/seo'); return <SeoScreen />; },
+  '/agents/seo': () => seoPage(),
+  '/agents/seo/search-console': () => seoPage('search-console'),
+  '/agents/seo/rank-tracking': () => seoPage('rank-tracking'),
+  '/agents/seo/site-audit': () => seoPage('site-audit'),
+  '/agents/seo/keywords': () => seoPage('keywords'),
+  '/agents/seo/ai-visibility': () => seoPage('ai-visibility'),
+  '/agents/seo/domain-overview': () => seoPage('domain-overview'),
+  '/agents/seo/backlinks': () => seoPage('backlinks'),
   '/agents/code': async () => { const { CodeScreen } = await import('@/domains/agents/code'); return <CodeScreen />; },
   '/agents/ads': async () => { const { AdsScreen } = await import('@/domains/agents/ads'); return <AdsScreen />; },
   '/analytics': async () => { const { AnalyticsScreen } = await import('@/features/analytics'); return <AnalyticsScreen />; },

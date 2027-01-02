@@ -184,9 +184,68 @@ h1, h2, h3, p {
   position: relative;
   flex: 1;
   overflow-y: auto;
-  /* It still scrolls; a visible bar would squeeze the links each time Memory opens. */
   scrollbar-width: none;
   padding: 4px 12px 16px;
+}
+
+/* A small floating handle instead of the browser's scrollbar. Touch screens keep their own. */
+.scroll-pill {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scrollbar-width: none;
+  }
+
+  .scroll-pill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    display: block;
+    width: 12px;
+    height: 52px;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: none;
+    transition: opacity 350ms ease;
+  }
+
+  /* Under the page previews, which do not scroll. */
+  .scroll-pill--page {
+    position: fixed;
+    z-index: 48;
+    width: 16px;
+    height: 64px;
+  }
+
+  .scroll-pill.is-shown {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* The pill itself; the space around it makes it easier to grab. */
+  .scroll-pill::before {
+    content: "";
+    position: absolute;
+    inset: 0 4px 0 auto;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--ink);
+    opacity: 0.28;
+    transition: width 220ms ease, opacity 220ms ease;
+  }
+
+  .scroll-pill:hover::before,
+  .scroll-pill.is-held::before {
+    width: 6px;
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-pill, .scroll-pill::before { transition: none; }
 }
 
 .nav-heading,
@@ -277,24 +336,24 @@ h1, h2, h3, p {
   color: var(--ink);
 }
 
-.memory-group {
+.nav-menu {
   margin-bottom: 2px;
 }
 
 /* The arrow shares the link's cell. Not positioned, as the gliding highlight measures links from the sidebar. */
-.memory-row {
+.nav-menu-row {
   display: grid;
 }
 
-.memory-row > * {
+.nav-menu-row > * {
   grid-area: 1 / 1;
 }
 
-.memory-row > .nav-link {
+.nav-menu-row > .nav-link {
   padding-right: 34px;
 }
 
-.memory-arrow {
+.nav-menu-arrow {
   position: relative;
   justify-self: end;
   display: grid;
@@ -308,11 +367,11 @@ h1, h2, h3, p {
   color: var(--group-label);
 }
 
-.memory-arrow:hover {
+.nav-menu-arrow:hover {
   color: var(--ink);
 }
 
-.memory-arrow::before {
+.nav-menu-arrow::before {
   content: "";
   width: 5px;
   height: 5px;
@@ -322,43 +381,47 @@ h1, h2, h3, p {
   transition: transform 250ms ease;
 }
 
-.memory-group.is-open .memory-arrow::before {
+.nav-menu.is-open .nav-menu-arrow::before {
   transform: rotate(45deg);
 }
 
-.memory-drawer {
+.nav-menu-drawer {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   transition: grid-template-rows 250ms ease, opacity 200ms ease;
 }
 
-.memory-drawer > div {
+.nav-menu-drawer > div {
   min-height: 0;
   overflow: hidden;
 }
 
-.memory-group.is-open > .memory-drawer {
+.nav-menu.is-open > .nav-menu-drawer {
   grid-template-rows: 1fr;
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .memory-drawer, .memory-arrow::before { transition: none; }
+  .nav-menu-drawer, .nav-menu-arrow::before { transition: none; }
 }
 
-.memory-links {
+.nav-menu-links {
   margin: 1px 0 4px 14px;
   padding-left: 8px;
   border-left: 1px solid var(--line-structural);
 }
 
-.memory-links .nav-link:focus-visible {
+.nav-menu-links .nav-link:focus-visible {
   outline-offset: -2px;
 }
 
-.memory-links .nav-link {
+.nav-menu-links .nav-link {
   min-height: 29px;
+}
+
+.nav-menu-links .nav-heading {
+  margin: 8px 8px 4px;
 }
 
 #navigation details {

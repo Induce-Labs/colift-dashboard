@@ -63,8 +63,6 @@
 [data-theme="dark"] .flow-surface button.flow-primary,
 [data-theme="dark"] .flow-surface button[aria-pressed="true"],
 [data-theme="dark"] .seo-project-avatar,
-[data-theme="dark"] .seo-nav-tab[aria-selected="true"],
-[data-theme="dark"] .seo-nav-tab[aria-selected="true"] svg,
 [data-theme="dark"] .mem-btn-primary,
 [data-theme="dark"] .brain-node.is-root {
   color: var(--bg);

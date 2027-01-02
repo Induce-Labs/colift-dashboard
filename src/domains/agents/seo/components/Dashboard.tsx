@@ -3,31 +3,16 @@ import type { FormEvent, ReactNode } from 'react';
 import { uid } from '@/shared/lib/storage';
 import { activeProject, keywordsFromSeed, markStepDone, save, STEP_ORDER } from '../services/store';
 import type { Draw, SeoModel } from '../types';
-import { bareDomain, Delta, field, Kpi, LinkType, SeoIcon, Table } from './parts';
+import { bareDomain, field, SeoIcon } from './parts';
 
 type Props = { model: SeoModel; draw: Draw };
 const ENDPOINT = 'https://mcp.colift.ai/v1/seo-memory/sse';
 
 export function Dashboard({ model, draw }: Props) {
+  const { state, bot, notice } = model;
   return (
     <>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-        <div className="seo-subtabs" role="tablist" aria-label="Dashboard view tabs">
-          {[['overview', 'Overview'], ['keywords', 'Keywords'], ['backlinks', 'Backlinks']].map(([id, label]) => (
-            <button key={id} type="button" className="seo-subtab" role="tab" aria-selected={model.tab === id} onClick={() => draw((m) => { m.tab = id!; })}>{label}</button>
-          ))}
-        </div>
-        {model.notice && <span className="mem-notice" style={{ margin: 0 }}>{model.notice}</span>}
-      </div>
-      {model.tab === 'overview' ? <Overview model={model} draw={draw} /> : model.tab === 'keywords' ? <Keywords model={model} draw={draw} /> : <Links model={model} draw={draw} />}
-    </>
-  );
-}
-
-function Overview({ model, draw }: Props) {
-  const { state, bot } = model;
-  return (
-    <>
+      {notice && <span className="mem-notice" style={{ margin: 0 }}>{notice}</span>}
       {!state.bannerDismissed && (
         <section className="seo-chatbot-banner" aria-label="Chatbot integrations">
           <div className="seo-chatbot-left">
@@ -232,60 +217,5 @@ function GetStarted({ model, draw }: Props) {
         })}
       </div>
     </section>
-  );
-}
-
-function Keywords({ model, draw }: Props) {
-  const { state } = model;
-  return (
-    <section className="seo-card">
-      <div className="flow-toolbar">
-        <div><h2>Tracked & researched keywords</h2><small>{state.trackedKeywords.length} tracked · {state.keywordIdeas.length} ideas</small></div>
-        <button type="button" className="mem-btn mem-btn-sm mem-btn-primary" onClick={() => draw((m) => { m.section = 'keywords'; m.notice = ''; })}>Open Keyword Research ↗</button>
-      </div>
-      <Table head={['Keyword', 'Position', 'Volume', 'URL', 'SERP Feature']}>
-        {state.trackedKeywords.map((row) => (
-          <tr key={row.id}>
-            <td><strong>{row.keyword}</strong></td>
-            <td className="seo-num">#{row.position} <Delta value={row.delta} /></td>
-            <td className="seo-num">{row.volume.toLocaleString()}</td>
-            <td className="seo-mono">{row.url}</td>
-            <td><span className="seo-pill seo-pill--neutral">{row.serp}</span></td>
-          </tr>
-        ))}
-      </Table>
-    </section>
-  );
-}
-
-function Links({ model, draw }: Props) {
-  const { state } = model;
-  const dofollow = state.backlinks.filter((b) => b.type === 'DoFollow').length;
-  return (
-    <>
-      <section className="seo-kpi-grid">
-        <Kpi label="Domain Rating" value="64" note="+4 this month" tone="up" />
-        <Kpi label="Referring Domains" value={state.backlinks.length} note="+2 new" tone="up" />
-        <Kpi label="DoFollow Ratio" value={`${Math.round((dofollow / Math.max(1, state.backlinks.length)) * 100)}%`} note={`${dofollow} DoFollow links`} />
-        <Kpi label="Top Linking DR" value="91" note="producthunt.com" />
-      </section>
-      <section className="seo-card">
-        <div className="flow-toolbar">
-          <div><h2>Recent backlinks</h2><small>{activeProject(state).domain}</small></div>
-          <button type="button" className="mem-btn mem-btn-sm mem-btn-primary" onClick={() => draw((m) => { m.section = 'backlinks'; m.notice = ''; })}>Open Backlinks Explorer ↗</button>
-        </div>
-        <Table head={['Source', 'DR', 'Anchor', 'Target', 'Type']}>
-          {state.backlinks.slice(0, 4).map((b) => (
-            <tr key={b.id}>
-              <td><strong>{b.sourceDomain}</strong><div className="seo-mono">{b.sourcePage}</div></td>
-              <td className="seo-num"><span className="seo-pill seo-pill--easy">{b.dr}</span></td>
-              <td>{b.anchor}</td>
-              <td className="seo-mono">{b.target}</td>
-              <td><LinkType type={b.type} /></td>
-            </tr>
-          ))}
-        </Table>
-      </section>
-    </>
   );
 }

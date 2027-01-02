@@ -30,6 +30,11 @@
   box-sizing: border-box;
 }
 
+/* Room for the scrollbar on every page, so short and long pages line up and nothing jumps sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -176,8 +181,11 @@ h1, h2, h3, p {
 }
 
 #navigation {
+  position: relative;
   flex: 1;
   overflow-y: auto;
+  /* It still scrolls; a visible bar would squeeze the links each time Memory opens. */
+  scrollbar-width: none;
   padding: 4px 12px 16px;
 }
 
@@ -194,7 +202,32 @@ h1, h2, h3, p {
   margin: 4px 8px 6px;
 }
 
+/* One highlight glides between the links. It only slides once it is on screen. */
+.nav-glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 8px;
+  background: var(--surface-active);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.nav-glide.is-shown {
+  opacity: 1;
+}
+
+.nav-glide.is-gliding {
+  transition: transform 350ms cubic-bezier(0.3, 1.25, 0.5, 1), width 350ms cubic-bezier(0.3, 1.25, 0.5, 1), height 200ms ease, opacity 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-glide.is-gliding { transition: none; }
+}
+
 .nav-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -206,7 +239,7 @@ h1, h2, h3, p {
   font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--ink-nav);
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: color 150ms ease;
 }
 
 .nav-icon {
@@ -227,7 +260,6 @@ h1, h2, h3, p {
 }
 
 .nav-link:hover {
-  background: var(--surface-hover);
   color: var(--ink);
 }
 
@@ -235,13 +267,13 @@ h1, h2, h3, p {
   color: var(--ink-secondary);
 }
 
-.nav-link[aria-current="page"] {
+.nav-link[aria-current] {
   background: var(--surface-active);
   color: var(--ink);
   font-weight: 500;
 }
 
-.nav-link[aria-current="page"] .nav-icon {
+.nav-link[aria-current] .nav-icon {
   color: var(--ink);
 }
 
@@ -249,10 +281,80 @@ h1, h2, h3, p {
   margin-bottom: 2px;
 }
 
+/* The arrow shares the link's cell. Not positioned, as the gliding highlight measures links from the sidebar. */
+.memory-row {
+  display: grid;
+}
+
+.memory-row > * {
+  grid-area: 1 / 1;
+}
+
+.memory-row > .nav-link {
+  padding-right: 34px;
+}
+
+.memory-arrow {
+  position: relative;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 31px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--group-label);
+}
+
+.memory-arrow:hover {
+  color: var(--ink);
+}
+
+.memory-arrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.25px solid;
+  border-bottom: 1.25px solid;
+  transform: rotate(-45deg);
+  transition: transform 250ms ease;
+}
+
+.memory-group.is-open .memory-arrow::before {
+  transform: rotate(45deg);
+}
+
+.memory-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 250ms ease, opacity 200ms ease;
+}
+
+.memory-drawer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.memory-group.is-open > .memory-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-drawer, .memory-arrow::before { transition: none; }
+}
+
 .memory-links {
   margin: 1px 0 4px 14px;
   padding-left: 8px;
   border-left: 1px solid var(--line-structural);
+}
+
+.memory-links .nav-link:focus-visible {
+  outline-offset: -2px;
 }
 
 .memory-links .nav-link {
@@ -356,6 +458,19 @@ h1, h2, h3, p {
   flex: none;
   font-size: 11px;
   color: var(--muted-light);
+}
+
+/* The hovered link's page, over the current one and beside the sidebar. */
+.nav-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+@media (max-width: 920px) {
+  .nav-preview { display: none; }
 }
 
 /* Main Workspace Canvas */

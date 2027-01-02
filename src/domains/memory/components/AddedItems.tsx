@@ -1,21 +1,44 @@
 'use client';
 
-import Link from 'next/link';
 import { useRef, useState, type FormEvent } from 'react';
+import { Dialog } from '@/shared/components/Dialog';
 import { uid, writeJson } from '@/shared/lib/storage';
-import { getCollections, getSavedItems, KEYS } from '../services/store';
-import type { SavedItem } from '../types';
-import { Chips, FolderGlyph, formValues, SearchBox } from './parts';
+import { GROUPS, groupOf, isFolder, plural, replaceItem, typeTone } from '../services/formats';
+import { getAddedView, getCollections, getSavedItems, KEYS } from '../services/store';
+import type { FolderTone, LibraryView, SavedItem } from '../types';
+import { FolderCard, PlusIcon } from './FolderCard';
+import { ItemList } from './ItemViews';
+import { Crumbs, DeleteItemDialog, focusBack, ItemPage, PageHeader } from './LibraryParts';
+import { formValues, SearchBox } from './parts';
+import { ViewSwitch } from './ViewSwitch';
+
+/** A type, and within it one of its fixed groups or one imported folder. */
+interface Place { type: string; group?: string; parent?: string }
 
 export function AddedItems() {
   const [items, setItems] = useState(getSavedItems);
   const [collections] = useState(getCollections);
-  const [active, setActive] = useState('all');
+  const [view, setView] = useState(getAddedView);
+  const [insideView, setInsideView] = useState<LibraryView>('folder');
+  const [type, setType] = useState('all');
+  const [place, setPlace] = useState<Place | null>(null);
+  const [openedId, setOpenedId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [adding, setAdding] = useState(false);
   const [notice, setNotice] = useState('');
-  const titleInput = useRef<HTMLInputElement>(null);
+  const [deleting, setDeleting] = useState<SavedItem | null>(null);
+  const form = useRef<HTMLFormElement>(null);
   const byId = new Map(collections.map((c) => [c.id, c]));
+  const types = collections.filter((c) => c.builtin);
+  const everything = items.flatMap((item) => [item, ...(item.files ?? [])]);
+
+  const q = query.trim().toLowerCase();
+  // Search covers every item, so it steps out of the folder until it is cleared.
+  const inside = q ? null : place;
+  const current = inside ? byId.get(inside.type) : undefined;
+  const group = inside ? GROUPS[inside.type]?.find((g) => g.id === inside.group) : undefined;
+  const parent = inside?.parent ? items.find((item) => item.id === inside.parent) : undefined;
+  const opened = everything.find((item) => item.id === openedId);
 
   const persist = (next: SavedItem[], message: string) => {
     setItems(next);
@@ -23,100 +46,149 @@ export function AddedItems() {
     setNotice(message);
   };
 
-  const toggleForm = () => {
-    setAdding(!adding);
-    if (!adding) requestAnimationFrame(() => titleInput.current?.focus());
+  const moved = () => {
+    setNotice('');
+    focusBack();
+  };
+  const visit = (next: Place | null) => {
+    setPlace(next);
+    setOpenedId(null);
+    setQuery('');
+    moved();
+  };
+  const open = (item: SavedItem) => {
+    if (isFolder(item)) return visit({ type: item.collectionId, parent: item.id });
+    setOpenedId(item.id);
+    moved();
+  };
+  const goBack = () => {
+    if (!opened) return visit(inside && (group || parent) ? { type: inside.type } : null);
+    setOpenedId(null);
+    moved();
+  };
+
+  const changeView = (next: LibraryView) => {
+    if (inside) return setInsideView(next);
+    setView(next);
+    writeJson(KEYS.addedView, next);
+    if (next === 'folder') setQuery('');
+  };
+
+  const openForm = () => {
+    setAdding(true);
+    const target = parent ? 'other-formats' : (inside?.type ?? type);
+    requestAnimationFrame(() => {
+      if (!form.current) return;
+      if (target !== 'all') (form.current.elements.namedItem('collectionId') as HTMLSelectElement).value = target;
+      (form.current.elements.namedItem('title') as HTMLInputElement).focus();
+    });
   };
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const get = formValues(form);
+    const get = formValues(event.currentTarget);
     const title = get('title');
     const snippet = get('snippet');
     if (!title || !snippet) return;
     const item = { id: 'ctx-' + uid().slice(0, 8), title, collectionId: get('collectionId'), source: get('source') || 'Saved', url: get('url'), snippet, savedAt: 'Just now', pinned: false };
-    form.reset();
+    event.currentTarget.reset();
     setAdding(false);
-    persist([item, ...items], `Saved “${title}” to Added Items.`);
+    persist(parent ? replaceItem(items, parent.id, { ...parent, files: [item, ...(parent.files ?? [])] }) : [item, ...items], `Saved “${title}” to ${parent?.title ?? 'Added Items'}.`);
   };
 
-  const q = query.trim().toLowerCase();
-  const visible = [...items]
-    .sort((a, b) => Number(b.pinned) - Number(a.pinned))
-    .filter((item) => {
-      if (active !== 'all' && item.collectionId !== active) return false;
-      return !q || [item.title, item.snippet, item.source, item.url, byId.get(item.collectionId)?.name].join(' ').toLowerCase().includes(q);
-    });
+  const trail: { name: string; to: Place | null }[] = [{ name: 'Added Items', to: null }];
+  if (inside && current) {
+    trail.push({ name: current.name, to: { type: inside.type } });
+    const name = group?.name ?? parent?.title;
+    if (name) trail.push({ name, to: inside });
+  }
+  if (opened) trail.push({ name: opened.title, to: inside });
+
+  let description = 'Your latest saves and imports.';
+  if (parent) description = 'Files saved in this folder.';
+  else if (group && current) description = `Saved in ${current.name}.`;
+  else if (current) description = current.description;
+
+  // Searching looks through the items, so it always shows the list.
+  const shown: LibraryView = inside ? insideView : q ? 'list' : view;
+  const groups = inside && !group ? GROUPS[inside.type] : undefined;
+  let list: SavedItem[];
+  if (q) list = everything.filter((item) => (type === 'all' || item.collectionId === type) && [item.title, item.snippet, item.source, item.url, byId.get(item.collectionId)?.name].join(' ').toLowerCase().includes(q));
+  else if (parent) list = parent.files ?? [];
+  else if (inside) list = items.filter((item) => item.collectionId === inside.type && (!group || groupOf(item) === group.id));
+  else list = items.filter((item) => type === 'all' || item.collectionId === type);
+
+  const saveButton = <button type="button" className="cx-btn" onClick={openForm}><PlusIcon />Save item</button>;
 
   return (
-    <>
-      <div className="mem-topbar">
-        <SearchBox value={query} onChange={setQuery} placeholder="Search your saved items…" />
-        <div className="mem-actions">
-          <Link className="mem-btn" href="/memory/collections">Browse Collections ↗</Link>
-          <button type="button" className="mem-btn mem-btn-primary" onClick={toggleForm}>＋ Save item</button>
-        </div>
-      </div>
-      <Chips
-        label="Filter Added Items by collection"
-        options={[{ id: 'all', name: 'All recent' }, ...collections].map((c) => ({ id: c.id, name: c.name, count: c.id === 'all' ? items.length : items.filter((i) => i.collectionId === c.id).length }))}
-        active={active}
-        onPick={setActive}
+    <div className="cx-page">
+      <SearchBox value={query} onChange={(value) => { setQuery(value); setOpenedId(null); }} placeholder="Search your saved items" />
+      {trail.length > 1 && <Crumbs path={trail.slice(0, -1).map(({ name, to }) => ({ name, onClick: () => visit(to) }))} current={trail.at(-1)!.name} onBack={goBack} />}
+      {!opened && <PageHeader title={trail.at(-1)!.name} description={description}>{inside && saveButton}<ViewSwitch view={shown} onChange={changeView} /></PageHeader>}
+      <p className="cx-status" role="status">{notice}</p>
+
+      {opened ? (
+        <ItemPage item={opened} />
+      ) : (
+        <>
+          {!inside && shown === 'list' && (
+            <div className="cx-toolbar">
+              <div className="cx-chips" role="group" aria-label="Filter by type">
+                {[{ id: 'all', name: 'All' }, ...types].map((entry) => (
+                  <button key={entry.id} type="button" className="cx-chip" aria-pressed={entry.id === type} onClick={() => setType(entry.id)}>{entry.name}</button>
+                ))}
+              </div>
+              {saveButton}
+            </div>
+          )}
+          {shown === 'folder' && !inside ? (
+            <div className="cx-grid">
+              {types.map((entry) => <Tile key={entry.id} tone={typeTone(entry.id)} name={entry.name} note={entry.description} onOpen={() => visit({ type: entry.id })} />)}
+            </div>
+          ) : shown === 'folder' && inside && groups ? (
+            <div className="cx-grid">
+              {groups.map((entry) => <Tile key={entry.id} tone={typeTone(inside.type)} name={entry.name} note={plural(list.filter((item) => groupOf(item) === entry.id).length, 'item')} onOpen={() => visit({ type: inside.type, group: entry.id })} />)}
+            </div>
+          ) : !list.length ? (
+            <p className="cx-empty">{q ? 'No saved items match your search.' : 'No items here yet.'}</p>
+          ) : (
+            <ItemList items={list} view={shown} collections={collections.filter((c) => !c.builtin)} onOpen={open} onPin={(item) => persist(replaceItem(items, item.id, { ...item, pinned: !item.pinned }), `${item.pinned ? 'Unpinned' : 'Pinned'} “${item.title}”.`)} onDelete={setDeleting} />
+          )}
+        </>
+      )}
+
+      <DeleteItemDialog
+        item={deleting}
+        onCancel={() => setDeleting(null)}
+        onConfirm={() => {
+          if (deleting) persist(replaceItem(items, deleting.id, null), `Deleted “${deleting.title}”.`);
+          setDeleting(null);
+        }}
       />
-      <form className="mem-form-card" hidden={!adding} onSubmit={submit}>
-        <div className="mem-form-header">
-          <h3>Save to Added Items</h3>
-          <button type="button" className="mem-btn mem-btn-sm" onClick={() => setAdding(false)}>Cancel</button>
-        </div>
-        <div className="mem-form-grid">
-          <label className="mem-field">Title<input ref={titleInput} name="title" maxLength={120} required placeholder="e.g. Pricing page tear-down notes" /></label>
-          <label className="mem-field">Collection
-            <select name="collectionId">{collections.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
-          </label>
-          <label className="mem-field">Source<input name="source" maxLength={50} placeholder="e.g. LinkedIn, Notion, Telegram, PDF" defaultValue="Web" /></label>
-          <label className="mem-field">Link or path (optional)<input name="url" maxLength={200} placeholder="https://…" /></label>
-          <label className="mem-field full">Notes / excerpt<textarea name="snippet" rows={3} maxLength={500} required placeholder="Key insight, quote, or summary to remember…" /></label>
-        </div>
-        <div className="mem-form-footer">
-          <button type="button" className="mem-btn" onClick={() => setAdding(false)}>Cancel</button>
-          <button type="submit" className="mem-btn mem-btn-primary">Save to Added Items</button>
-        </div>
-      </form>
-      <p className="mem-notice" role="status">{notice || `${visible.length} recent saved ${visible.length === 1 ? 'item' : 'items'} in Added Items.`}</p>
-      <div className="ctx-list">
-        {!visible.length && (
-          <div className="empty" style={{ minHeight: 180 }}><h2>No saved items found</h2><p>Capture a new link, quote, screenshot note, or file using “Save item”.</p></div>
-        )}
-        {visible.map((item) => {
-          const col = byId.get(item.collectionId) ?? { name: 'Saved', color: 'slate', glyph: '✦' };
-          return (
-            <article key={item.id} className="ctx-item">
-              <span className={`ctx-format-pill ctx-format-pill--${col.color}`} aria-hidden="true"><FolderGlyph glyph={col.glyph} /></span>
-              <div className="ctx-body">
-                <div className="ctx-title-row">
-                  <strong>{item.title}</strong>
-                  {item.pinned && <span className="mem-badge mem-badge--active">Pinned</span>}
-                  <span className="mem-badge">{col.name}</span>
-                </div>
-                <p className="ctx-snippet">{item.snippet}</p>
-                <div className="ctx-meta">
-                  <span>{item.source}</span>
-                  <span>·</span>
-                  <span>{item.savedAt}</span>
-                  {item.url && (<><span>·</span><span>{item.url}</span></>)}
-                </div>
-              </div>
-              <div className="ctx-item-actions">
-                <button type="button" className="mem-btn mem-btn-sm" onClick={() => persist(items.map((i) => (i.id === item.id ? { ...i, pinned: !i.pinned } : i)), item.pinned ? `Unpinned “${item.title}”.` : `Pinned “${item.title}”.`)}>
-                  {item.pinned ? 'Unpin' : 'Pin'}
-                </button>
-                <button type="button" className="mem-btn mem-btn-sm mem-btn-ghost mem-btn-danger" aria-label={`Remove ${item.title}`} onClick={() => persist(items.filter((i) => i.id !== item.id), 'Removed item from Added Items.')}>×</button>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </>
+
+      <Dialog open={adding} title={`Save to ${parent?.title ?? 'Added Items'}`} onClose={() => setAdding(false)}>
+        <form ref={form} onSubmit={submit}>
+          <div className="mem-form-grid">
+            <label className="mem-field full">Title<input name="title" maxLength={120} required placeholder="e.g. Pricing page tear-down notes" /></label>
+            <label className="mem-field">Collection
+              {/* Folders are one level deep, so a folder cannot be saved inside another. */}
+              <select name="collectionId">{collections.filter((c) => !parent || c.id !== 'imported-folders').map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+            </label>
+            <label className="mem-field">Source<input name="source" maxLength={50} placeholder="e.g. LinkedIn, Notion, PDF" defaultValue="Web" /></label>
+            <label className="mem-field full">Link or path (optional)<input name="url" maxLength={200} placeholder="https://…" /></label>
+            <label className="mem-field full">Notes / excerpt<textarea name="snippet" rows={3} maxLength={500} required placeholder="Key insight, quote, or summary to remember…" /></label>
+          </div>
+          <div className="mem-form-footer"><button type="submit" className="cx-btn">Save item</button></div>
+        </form>
+      </Dialog>
+    </div>
+  );
+}
+
+export function Tile({ onOpen, ...card }: { tone: FolderTone; name: string; note: string; onOpen: () => void }) {
+  return (
+    <div className="cx-folder-cell">
+      <button type="button" className="cx-folder-open" onClick={onOpen}><FolderCard {...card} /></button>
+    </div>
   );
 }

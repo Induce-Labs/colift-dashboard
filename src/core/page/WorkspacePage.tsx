@@ -8,7 +8,8 @@ import { useAssistant } from '../assistant/AssistantProvider';
 
 interface Props {
   title: string;
-  description: string;
+  /** Leave out when the page renders its own header. */
+  description?: string;
   /** Shows the "Memory" crumb. */
   memory?: boolean;
   /** Feature pages get the wider board layout. */
@@ -26,8 +27,6 @@ export function WorkspacePage({ title, description, memory, board = true, jarvis
           Workspace <span aria-hidden="true">/</span> {memory && (<><Link href="/memory">Memory</Link> <span aria-hidden="true">/</span></>)} <strong>{title}</strong>
         </div>
         <div className="utility-pills">
-          <span className="status-pill"><span className="status-dot status-dot--dark" aria-hidden="true" />Local preview</span>
-          <span className="status-pill"><span className="status-dot status-dot--red" aria-hidden="true" />AI connection pending</span>
           {jarvisButton && (
             <button type="button" className="pill-btn pill-btn-dark" data-open-jarvis aria-controls="jarvis-panel" aria-expanded={open} onClick={() => setOpen(!open)}>
               <span aria-hidden="true">✦</span> Jarvis
@@ -35,7 +34,7 @@ export function WorkspacePage({ title, description, memory, board = true, jarvis
           )}
         </div>
       </div>
-      <header className="page-header"><h1>{title}</h1><p>{description}</p></header>
+      {description && <header className="page-header"><h1>{title}</h1><p>{description}</p></header>}
       <ClientOnly>{children}</ClientOnly>
     </div>
   );

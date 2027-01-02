@@ -22,6 +22,33 @@ function stored(): Theme | null {
   }
 }
 
+let running: ViewTransition | null = null;
+
+/** Changes the theme as a diagonal wipe from the top right, or at once where that isn't possible or wanted. */
+function show(theme: Theme) {
+  const root = document.documentElement;
+  if (root.dataset.theme === theme) return;
+  // While this class is on, nothing fades by itself, so the whole page changes together.
+  root.classList.add('theme-wipe');
+  const change = () => {
+    root.dataset.theme = theme;
+  };
+  if (!document.startViewTransition || document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    change();
+    // Reading a style applies the new colours before fades are allowed again.
+    void getComputedStyle(root).color;
+    root.classList.remove('theme-wipe');
+    return;
+  }
+  const transition = document.startViewTransition(change);
+  running = transition;
+  // A second click cuts the first wipe short; the theme still changes.
+  transition.ready.catch(() => {});
+  void transition.finished.finally(() => {
+    if (running === transition) root.classList.remove('theme-wipe');
+  });
+}
+
 /** The current theme, read from <html data-theme>. */
 export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, read, () => 'light');
@@ -33,7 +60,7 @@ export function useToggleTheme() {
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {}
-    document.documentElement.dataset.theme = next;
+    show(next);
   }, []);
 }
 
@@ -42,7 +69,7 @@ export function useThemeSync() {
   useEffect(() => {
     const system = window.matchMedia('(prefers-color-scheme: dark)');
     const sync = () => {
-      document.documentElement.dataset.theme = stored() ?? (system.matches ? 'dark' : 'light');
+      show(stored() ?? (system.matches ? 'dark' : 'light'));
     };
     const onStorage = (event: StorageEvent) => event.key === THEME_KEY && sync();
     system.addEventListener('change', sync);

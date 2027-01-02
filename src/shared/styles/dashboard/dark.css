@@ -4,6 +4,17 @@
    light theme is untouched.
    ================================================================ */
 
+/* Switching theme: the new one sweeps over the old along a diagonal, top right to bottom left. */
+.theme-wipe *, .theme-wipe *::before, .theme-wipe *::after { transition: none !important; }
+.theme-wipe::view-transition-old(root),
+.theme-wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-wipe::view-transition-new(root) { animation: theme-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes theme-wipe {
+  from { clip-path: polygon(100% 0, 100% 0, 100% 0); }
+  to { clip-path: polygon(-100% 0, 100% 0, 100% 200%); }
+}
+:root:not([data-theme="dark"]) .brand-logo--white, :root[data-theme="dark"] .brand-logo--dark { display: none; }
+
 /* Theme toggle (both themes) */
 .theme-toggle svg { width: 14px; height: 14px; }
 .theme-toggle .icon-sun { display: none; }
@@ -37,7 +48,7 @@
 [data-theme="dark"] :focus-visible { outline-color: var(--ink); }
 [data-theme="dark"] .nav-icon { color: var(--muted-light); }
 [data-theme="dark"] .nav-link:hover .nav-icon { color: var(--ink-secondary); }
-[data-theme="dark"] .nav-link[aria-current="page"] .nav-icon { color: var(--ink); }
+[data-theme="dark"] .nav-link[aria-current] .nav-icon { color: var(--ink); }
 
 /* ---- Inverted (ink) surfaces need dark text ---- */
 [data-theme="dark"] .pill-btn-dark,
@@ -54,8 +65,6 @@
 [data-theme="dark"] .seo-project-avatar,
 [data-theme="dark"] .seo-nav-tab[aria-selected="true"],
 [data-theme="dark"] .seo-nav-tab[aria-selected="true"] svg,
-[data-theme="dark"] .memory-tab[aria-current="page"],
-[data-theme="dark"] .memory-tab[aria-current="page"] svg,
 [data-theme="dark"] .mem-btn-primary,
 [data-theme="dark"] .brain-node.is-root {
   color: var(--bg);
@@ -80,7 +89,6 @@
 /* ---- Hover states that used light greys ---- */
 [data-theme="dark"] .agent-card:hover,
 [data-theme="dark"] .mem-hub-card:hover,
-[data-theme="dark"] .ctx-item:hover,
 [data-theme="dark"] .ck-template-btn:hover {
   background: var(--surface-hover);
   border-color: #45454e;
@@ -89,8 +97,7 @@
 [data-theme="dark"] .idea-form button:hover,
 [data-theme="dark"] .flow-surface select:hover,
 [data-theme="dark"] .mem-btn:hover:not(.mem-btn-primary),
-[data-theme="dark"] .ck-card:hover,
-[data-theme="dark"] .connector-card:hover {
+[data-theme="dark"] .ck-card:hover {
   border-color: #45454e;
 }
 
@@ -170,33 +177,21 @@
 [data-theme="dark"] .seo-pill--med { background: #33270f; color: #f6cd8b; }
 [data-theme="dark"] .phase-1,
 [data-theme="dark"] .mem-badge--custom,
-[data-theme="dark"] .seo-pill--purple,
-[data-theme="dark"] .ctx-format-pill--lavender { background: #272043; color: #c4b5fd; }
+[data-theme="dark"] .seo-pill--purple { background: #272043; color: #c4b5fd; }
 [data-theme="dark"] .phase-2,
 [data-theme="dark"] .mem-badge--active,
 [data-theme="dark"] .seo-pill--easy,
-[data-theme="dark"] .ctx-format-pill--mint,
 [data-theme="dark"] .seo-step.is-done .seo-step-icon { background: #10291c; color: #86e2ad; }
-[data-theme="dark"] .phase-3,
-[data-theme="dark"] .ctx-format-pill--slate { background: #26262b; color: #cbd5e1; }
+[data-theme="dark"] .phase-3 { background: #26262b; color: #cbd5e1; }
 [data-theme="dark"] .mem-badge--predefined,
-[data-theme="dark"] .seo-pill--info,
-[data-theme="dark"] .ctx-format-pill--blue { background: #152642; color: #9cc3fb; }
+[data-theme="dark"] .seo-pill--info { background: #152642; color: #9cc3fb; }
 [data-theme="dark"] .seo-pill--hard { background: #341719; color: #fca5a5; }
-[data-theme="dark"] .ctx-format-pill--pink { background: #3a1728; color: #f9a8d4; }
-[data-theme="dark"] .ctx-format-pill--peach { background: #382012; color: #fdba74; }
 [data-theme="dark"] .roadmap-today { background: #14233c; }
 [data-theme="dark"] .seo-step.is-expanded { background: var(--surface-subtle); }
 [data-theme="dark"] .seo-step-trigger:hover { background: rgba(255, 255, 255, 0.03); }
 [data-theme="dark"] .seo-delta-up { color: #4ade80; }
 [data-theme="dark"] .seo-delta-down { color: #f87171; }
 [data-theme="dark"] .mem-btn-danger:hover { background: #341719; border-color: #7f1d1d; color: #fca5a5; }
-
-/* Folders keep their pastel artwork; only the selection ring changes. */
-[data-theme="dark"] .folder-card.is-selected {
-  box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 4.5px var(--ink);
-}
-[data-theme="dark"] .folder-create-card:not(:hover) { border-color: var(--line-control); }
 
 /* ---- Near-black colours set from JavaScript ---- */
 [data-theme="dark"] svg [stroke="#111111"] { stroke: var(--ink); }

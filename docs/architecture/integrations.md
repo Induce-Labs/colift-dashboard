@@ -1,6 +1,6 @@
 # Integrations
 
-None is implemented.
+Contexo is implemented. The others are not.
 
 | Integration | Where | Rule |
 |---|---|---|
@@ -12,7 +12,7 @@ Route handlers in `app/api` authenticate, authorise and delegate.
 
 ## Environment variables
 
-There are none yet. When adding one:
+Contexo's are listed in `.env.example`. When adding one:
 
 - Prefix it with the module: `SEO_`, `CONTEXO_`.
 - Use `NEXT_PUBLIC_` only for values that are safe for anyone to see.

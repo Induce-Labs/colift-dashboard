@@ -11,6 +11,8 @@ interface ListProps {
   collections: Collection[];
   /** Set inside a collection, which adds "Remove from Collection". */
   inCollection?: boolean;
+  /** Set when items live in Contexo: only the actions it supports are offered. */
+  live?: { addTo: (item: SavedItem, collectionId: string) => void; remove?: (item: SavedItem) => void };
   onOpen: (item: SavedItem) => void;
   onPin: (item: SavedItem) => void;
   onDelete: (item: SavedItem) => void;
@@ -27,7 +29,7 @@ export function ItemList({ items, view, onOpen, ...menu }: ListProps) {
 }
 
 // shortcut: Rename, Add to Collection and Remove from Collection only show their UI, until the library is connected to Contexo.
-function ItemMenu({ item, collections, inCollection, onPin, onDelete }: Pick<ListProps, 'collections' | 'inCollection' | 'onPin' | 'onDelete'> & { item: SavedItem }) {
+function ItemMenu({ item, collections, inCollection, live, onPin, onDelete }: Pick<ListProps, 'collections' | 'inCollection' | 'live' | 'onPin' | 'onDelete'> & { item: SavedItem }) {
   const id = useId();
   const menu = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<'actions' | 'rename' | 'collections'>('actions');
@@ -44,16 +46,16 @@ function ItemMenu({ item, collections, inCollection, onPin, onDelete }: Pick<Lis
         ) : mode === 'collections' ? (
           <>
             <p className="cx-menu-title">Choose Collections</p>
-            {collections.map((c) => <button key={c.id} type="button" className="cx-pick" onClick={close}><i><PlusIcon /></i><span>{c.name}</span></button>)}
+            {collections.map((c) => <button key={c.id} type="button" className="cx-pick" onClick={() => { close(); live?.addTo(item, c.id); }}><i><PlusIcon /></i><span>{c.name}</span></button>)}
             {!collections.length && <p>No Collections yet. <Link href="/memory/collections">Create a collection</Link> first.</p>}
           </>
         ) : (
           <>
-            <button type="button" onClick={() => { close(); onPin(item); }}>{item.pinned ? 'Unpin' : 'Pin'}</button>
-            {!isFolder(item) && <button type="button" onClick={() => setMode('rename')}>Rename</button>}
-            {['images-screenshots', 'other-formats'].includes(typeOf(item)) && <button type="button" onClick={close}>Download</button>}
+            {!live && <button type="button" onClick={() => { close(); onPin(item); }}>{item.pinned ? 'Unpin' : 'Pin'}</button>}
+            {!live && !isFolder(item) && <button type="button" onClick={() => setMode('rename')}>Rename</button>}
+            {!live && ['images-screenshots', 'other-formats'].includes(typeOf(item)) && <button type="button" onClick={close}>Download</button>}
             <button type="button" onClick={() => setMode('collections')}>Add to Collection</button>
-            {inCollection && <button type="button" onClick={close}>Remove from Collection</button>}
+            {inCollection && <button type="button" onClick={() => { close(); live?.remove?.(item); }}>Remove from Collection</button>}
             <button type="button" onClick={() => { close(); onDelete(item); }}>Delete</button>
           </>
         )}

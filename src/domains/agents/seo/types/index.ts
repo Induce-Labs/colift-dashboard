@@ -28,8 +28,8 @@ export interface SeoState {
 /** Everything one screen render depends on. "rev" resets form fields after a change. */
 export interface SeoModel {
   state: SeoState;
+  /** The tool on screen. Changing it opens that tool's page. */
   section: string;
-  tab: string;
   settings: boolean;
   bot: string | null;
   notice: string;

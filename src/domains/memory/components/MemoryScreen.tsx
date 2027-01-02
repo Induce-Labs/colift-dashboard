@@ -24,7 +24,7 @@ export function MemoryScreen({ section }: { section?: string }) {
   const [description, Body] = id ? pages[id] : [manifest.description, MemoryHub];
   const title = manifest.sections?.find((item) => item.id === id)?.title ?? manifest.title;
   return (
-    <WorkspacePage key={id ?? 'hub'} title={title} description={description} memory={Boolean(id)}>
+    <WorkspacePage key={id ?? 'hub'} title={title} description={description} parent={id && manifest}>
       <Body />
     </WorkspacePage>
   );

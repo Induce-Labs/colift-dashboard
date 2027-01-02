@@ -1,6 +1,7 @@
 'use client';
 
-import { Fragment, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Fragment, useEffect, useState } from 'react';
 import { WorkspacePage } from '@/core/page/WorkspacePage';
 import { manifest } from '../manifest';
 import { activeProject, readSeoState, save } from '../services/store';
@@ -12,34 +13,45 @@ import { Backlinks, Keywords, RankTracking } from './Research';
 import { SearchConsole, SiteAudit } from './Site';
 import { TopBar } from './TopBar';
 
-const views: Record<string, (props: { model: SeoModel; draw: Draw }) => React.ReactNode> = {
-  dashboard: Dashboard,
-  'search-console': SearchConsole,
-  'rank-tracking': RankTracking,
-  'site-audit': SiteAudit,
-  keywords: Keywords,
-  'ai-visibility': AiVisibility,
-  'domain-overview': DomainOverview,
-  backlinks: Backlinks,
+const pages: Record<string, readonly [description: string, View: (props: { model: SeoModel; draw: Draw }) => React.ReactNode]> = {
+  dashboard: [manifest.description, Dashboard],
+  'search-console': ['See the clicks, impressions, and queries that bring people to your site.', SearchConsole],
+  'rank-tracking': ['Follow where your keywords rank on desktop and mobile.', RankTracking],
+  'site-audit': ['Find and fix broken links, missing tags, and indexing problems.', SiteAudit],
+  keywords: ['Turn one keyword into ideas worth ranking for.', Keywords],
+  'ai-visibility': ['Check how often AI assistants mention and cite you.', AiVisibility],
+  'domain-overview': ['Look up the traffic, top pages, and competitors of any domain.', DomainOverview],
+  backlinks: ['Monitor the sites that link to you.', Backlinks],
 };
 
-export function SeoScreen() {
+/** A message for the page being opened, such as "Generated 6 keyword ideas". */
+let handover = { section: '', notice: '' };
+
+export function SeoScreen({ section = 'dashboard' }: { section?: string }) {
+  const title = manifest.sections?.find((item) => item.id === section)?.title;
   return (
-    <WorkspacePage title={manifest.title} description={manifest.description}>
-      <SeoAgent />
+    <WorkspacePage key={section} title={title ?? manifest.title} description={pages[section]?.[0]} parent={title ? manifest : undefined}>
+      <SeoAgent section={section} />
     </WorkspacePage>
   );
 }
 
-function SeoAgent() {
-  const [model, setModel] = useState<SeoModel>(() => ({ state: readSeoState(), section: 'dashboard', tab: 'overview', settings: false, bot: null, notice: '', rev: 0 }));
+function SeoAgent({ section }: { section: string }) {
+  const router = useRouter();
+  const [model, setModel] = useState<SeoModel>(() => ({ state: readSeoState(), section, settings: false, bot: null, notice: handover.section === section ? handover.notice : '', rev: 0 }));
+  useEffect(() => { handover = { section: '', notice: '' }; }, []);
   const draw: Draw = (change) => {
     const next = structuredClone(model);
     change(next);
+    if (next.section !== section) {
+      handover = next;
+      router.push(`${manifest.href}/${next.section}`);
+      return;
+    }
     next.rev++;
     setModel(next);
   };
-  const View = views[model.section] ?? Dashboard;
+  const View = pages[section]?.[1] ?? Dashboard;
   const project = activeProject(model.state);
 
   return (

@@ -82,75 +82,7 @@
   flex: none;
 }
 
-/* Grouped SEO Navigation Strip (Dashboard | My Site | Research) */
-.seo-nav-strip {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--line);
-}
-
-.seo-nav-group {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.seo-nav-group-label {
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--group-label);
-  margin-right: 4px;
-  white-space: nowrap;
-}
-
-.seo-nav-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-nav);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
-}
-
-.seo-nav-tab svg {
-  width: 13.5px;
-  height: 13.5px;
-  color: var(--muted-light);
-  flex: none;
-}
-
-.seo-nav-tab:hover {
-  background: var(--bg);
-  border-color: var(--line);
-  color: var(--ink);
-}
-
-.seo-nav-tab[aria-selected="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
-}
-
-.seo-nav-tab[aria-selected="true"] svg {
-  color: #ffffff;
-}
-
-/* Dashboard Sub-tabs (Overview | Keywords | Backlinks) */
+/* Small switch, such as the date range in Search Console */
 .seo-subtabs {
   display: inline-flex;
   align-items: center;
@@ -757,11 +689,6 @@
   .seo-two-col,
   .seo-audit-top {
     grid-template-columns: 1fr;
-  }
-
-  .seo-nav-group + .seo-nav-group {
-    padding-left: 0;
-    border-left: 0;
   }
 }
 

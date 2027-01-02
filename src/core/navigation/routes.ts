@@ -17,6 +17,13 @@ export const hashRoutes: Record<string, string> = {
   outcome: '/agents/outcome',
   outbound: '/agents/outbound',
   seo: '/agents/seo',
+  'search-console': '/agents/seo/search-console',
+  'rank-tracking': '/agents/seo/rank-tracking',
+  'site-audit': '/agents/seo/site-audit',
+  keywords: '/agents/seo/keywords',
+  'ai-visibility': '/agents/seo/ai-visibility',
+  'domain-overview': '/agents/seo/domain-overview',
+  backlinks: '/agents/seo/backlinks',
   code: '/agents/code',
   ads: '/agents/ads',
   analytics: '/analytics',
@@ -39,6 +46,25 @@ export const agentPages = [
   ['code', 'Code'],
   ['ads', 'Ads'],
 ] as const;
+
+export const seoPages = [
+  ['search-console', 'Search Console'],
+  ['rank-tracking', 'Rank Tracking'],
+  ['site-audit', 'Site Audit'],
+  ['keywords', 'Keywords'],
+  ['ai-visibility', 'AI Visibility'],
+  ['domain-overview', 'Domain Overview'],
+  ['backlinks', 'Backlinks'],
+] as const;
+
+/** Small headings in a dropdown, by the page they come before. */
+export const menuHeadings: Partial<Record<string, string>> = { 'search-console': 'My Site', keywords: 'Research' };
+
+/** Pages with a dropdown in the sidebar, and the pages under each. */
+export const menus = { memory: memoryPages, seo: seoPages } as const;
+export type MenuId = keyof typeof menus;
+export const menuIds = Object.keys(menus) as MenuId[];
+export const inMenu = (menu: MenuId, id: string) => id === menu || menus[menu].some(([page]) => page === id);
 
 export const workspacePages = [
   ['to-do', 'To-Do'],

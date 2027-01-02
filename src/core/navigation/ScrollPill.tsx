@@ -16,6 +16,8 @@ export function ScrollPill({ of }: { of?: string }) {
     const box = find();
     if (!box) return;
     const place = () => {
+      // As long as the share of the content on screen, like a scrollbar. The stylesheet sets the shortest.
+      if (pill.current) pill.current.style.height = `${((box.clientHeight - gap * 2) * box.clientHeight) / box.scrollHeight}px`;
       const { room, travel } = measure(box);
       const shown = room > 1 && travel > 0;
       pill.current?.classList.toggle('is-shown', shown);

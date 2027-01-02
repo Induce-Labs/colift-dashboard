@@ -10,7 +10,7 @@ import { PageHeader } from './LibraryParts';
 import { formValues } from './parts';
 
 const CLIENTS = [['claude', 'Claude Desktop'], ['cursor', 'Cursor'], ['windsurf', 'Windsurf'], ['json', 'Manifest']] as const;
-const GUIDES = [
+export const GUIDES = [
   {
     name: 'ChatGPT',
     steps: [

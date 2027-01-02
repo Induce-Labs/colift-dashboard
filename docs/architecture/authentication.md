@@ -1,6 +1,6 @@
 # Authentication
 
-**Nothing is implemented.** The application has no users, sessions, workspaces or roles. All current data is in the visitor's browser.
+**Only Memory has sign-in**, through Contexo when it is configured (see `src/integrations/contexo`). There are no workspaces or roles, and all other data is in the visitor's browser.
 
 Rules for when it is built:
 
